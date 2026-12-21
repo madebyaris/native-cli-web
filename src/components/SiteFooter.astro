@@ -2,54 +2,67 @@
 import { GITHUB_REPO, NCA_VERSION, SPONSOR_GITHUB } from "../consts";
 ---
 
-<footer class="mt-auto border-t border-border bg-page">
-  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:flex-row md:items-end md:justify-between md:px-6">
-    <div class="flex items-end gap-3">
-      <img
-        src="/images/nca-robot.png"
-        alt="nca robot"
-        width="512"
-        height="512"
-        class="h-12 w-12 [image-rendering:pixelated]"
-        decoding="async"
-      />
-      <div>
-      <p class="font-display text-3xl tracking-tight text-fg" translate="no">nca</p>
-      <p class="font-mono-article mt-2 text-xs text-fg-muted">
-        v{NCA_VERSION} · one binary · MIT
+<footer class="mt-auto border-t border-fg bg-page-elevated">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.2fr_2fr] md:px-6">
+    <div>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-fg bg-terminal-bg p-0.5">
+          <img
+            src="/images/nca-robot.png"
+            alt="nca robot"
+            width="512"
+            height="512"
+            class="h-full w-full [image-rendering:pixelated]"
+            decoding="async"
+          />
+        </span>
+        <div>
+          <p class="font-display text-2xl font-semibold tracking-tight text-fg" translate="no">nca</p>
+          <p class="font-mono-article text-[11px] uppercase tracking-[0.08em] text-fg-muted">
+            v{NCA_VERSION} · Rust · MIT
+          </p>
+        </div>
+      </div>
+      <p class="font-body mt-4 max-w-xs text-sm text-fg-muted">
+        One terminal binary for coding agents. Free, open source, and ready for background sessions.
       </p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+      <div>
+        <p class="font-mono-article text-[11px] font-medium uppercase tracking-[0.12em] text-fg">Docs</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/docs/" class="text-fg-muted hover:text-accent">Documentation</a></li>
+          <li><a href="/docs/overview/" class="text-fg-muted hover:text-accent">Overview</a></li>
+          <li><a href="/get-started/" class="text-fg-muted hover:text-accent">Install</a></li>
+          <li><a href="/docs/advanced/" class="text-fg-muted hover:text-accent">Orchestration</a></li>
+          <li><a href="/llms.txt" class="font-mono-article text-xs text-fg-muted hover:text-accent">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-mono-article text-[11px] font-medium uppercase tracking-[0.12em] text-fg">Compare</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/compare/claude-code/" class="text-fg-muted hover:text-accent">vs Claude Code</a></li>
+          <li><a href="/compare/codex/" class="text-fg-muted hover:text-accent">vs Codex CLI</a></li>
+          <li><a href="/compare/opencode/" class="text-fg-muted hover:text-accent">vs OpenCode</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-mono-article text-[11px] font-medium uppercase tracking-[0.12em] text-fg">Project</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href={GITHUB_REPO} class="text-fg-muted hover:text-accent" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href={`${GITHUB_REPO}/releases`} class="text-fg-muted hover:text-accent" target="_blank" rel="noopener noreferrer">Releases</a></li>
+          <li><a href="/support/" class="text-fg-muted hover:text-accent">Support</a></li>
+          <li><a href={SPONSOR_GITHUB} class="text-fg-muted hover:text-accent" target="_blank" rel="noopener noreferrer">Sponsor</a></li>
+        </ul>
       </div>
     </div>
-    <nav class="font-ui flex flex-wrap gap-x-8 gap-y-3 text-sm" aria-label="Footer">
-      <a href="/docs/" class="text-fg-muted hover:text-accent-hover">Documentation</a>
-      <a href="/docs/overview/" class="text-fg-muted hover:text-accent-hover">Overview</a>
-      <a href="/get-started/" class="text-fg-muted hover:text-accent-hover">Install</a>
-      <a href="/docs/advanced/" class="text-fg-muted hover:text-accent-hover">Orchestration</a>
-      <a href={GITHUB_REPO} class="text-fg-muted hover:text-accent-hover" target="_blank" rel="noopener noreferrer"
-        >GitHub</a
-      >
-      <a
-        href={`${GITHUB_REPO}/releases`}
-        class="text-fg-muted hover:text-accent-hover"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Releases
-      </a>
-      <a href="/compare/claude-code/" class="text-fg-muted hover:text-accent-hover">vs Claude Code</a>
-      <a href="/compare/codex/" class="text-fg-muted hover:text-accent-hover">vs Codex</a>
-      <a href="/compare/opencode/" class="text-fg-muted hover:text-accent-hover">vs OpenCode</a>
-      <a href="/support/" class="text-fg-muted hover:text-accent-hover">Support</a>
-      <a href={SPONSOR_GITHUB} class="text-fg-muted hover:text-accent-hover" target="_blank" rel="noopener noreferrer"
-        >Sponsor</a
-      >
-    </nav>
   </div>
-  <div class="border-t border-border">
-    <p class="font-ui mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-4 text-xs text-fg-muted md:px-6">
-      <span>&copy; 2026 <a href="https://github.com/madebyaris" class="underline hover:text-accent-hover" target="_blank" rel="noopener noreferrer">Aris Setia</a></span>
-      <span aria-hidden="true" class="hidden md:inline">·</span>
-      <span>Sponsored by <a href="/support/" class="underline hover:text-accent-hover">Keenable, Cursor, SpaceXAI, Kenari, and MiniMax</a></span>
+
+  <div class="border-t border-border bg-surface-300">
+    <p class="font-mono-article mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3.5 text-[11px] text-fg-muted md:px-6">
+      <span>&copy; 2026 <a href="https://github.com/madebyaris" class="underline decoration-border-strong underline-offset-2 hover:text-accent" target="_blank" rel="noopener noreferrer">Aris Setia</a></span>
+      <span>Backed by <a href="/support/" class="underline decoration-border-strong underline-offset-2 hover:text-accent">Keenable, Cursor, SpaceXAI &amp; Kenari</a></span>
     </p>
   </div>
 </footer>

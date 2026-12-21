@@ -16,6 +16,8 @@ interface Props {
   /** Absolute URL for og:image (defaults to site OG asset) */
   ogImage?: string;
   ogType?: "website" | "article";
+  /** Optional Markdown alternate URL for AI agents */
+  markdownUrl?: string;
   /** Extra JSON-LD nodes merged into @graph (BreadcrumbList, TechArticle, etc.) */
   jsonLdExtra?: Record<string, unknown>[];
 }
@@ -24,6 +26,7 @@ const title = Astro.props.title ?? "nca — Native CLI AI";
 const description = Astro.props.description ?? SITE_DESCRIPTION;
 const ogType = Astro.props.ogType ?? "website";
 const ogImageUrl = Astro.props.ogImage ?? absoluteOgImageUrl();
+const markdownUrl = Astro.props.markdownUrl;
 const jsonLdExtra = Astro.props.jsonLdExtra ?? [];
 
 const siteBase = Astro.site ?? new URL(SITE_URL);
@@ -93,17 +96,19 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" class="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#10110f" />
+    <meta name="theme-color" content="#f7f6f2" />
     <meta name="author" content="Aris Setia" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="en" href={canonicalURL} />
     <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+    <link rel="describedby" href="/llms.txt" />
+    {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg?v=robot" type="image/svg+xml" />
 
@@ -137,8 +142,7 @@ const jsonLd = {
       gtag("config", "G-83PM1L8JMX");
     </script>
   </head>
-  <body class="font-body selection:bg-surface-400 selection:text-fg text-fg flex min-h-screen flex-col">
-    <div class="noise-overlay" aria-hidden="true"></div>
+  <body class="font-body selection:bg-accent selection:text-white text-fg flex min-h-screen flex-col">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <slot />
   </body>

@@ -1,0 +1,370 @@
+---
+/**
+ * Interactive ~/.local/share/ncacli/config.toml generator for /docs/providers/.
+ * Uses api_key_env (never embeds literal secrets) and matches docs/providers.md defaults.
+ */
+const presets = [
+  {
+    id: "minimax",
+    label: "MiniMax",
+    env: "MINIMAX_API_KEY",
+    baseUrl: "https://api.minimax.io/anthropic",
+    model: "MiniMax-M3.1-Flash",
+    temperature: "0.7",
+    compatibility: "",
+  },
+  {
+    id: "anthropic",
+    label: "Anthropic",
+    env: "ANTHROPIC_API_KEY",
+    baseUrl: "https://api.anthropic.com",
+    model: "claude-sonnet-5-5",
+    temperature: "1.0",
+    compatibility: "",
+  },
+  {
+    id: "openai",
+    label: "OpenAI",
+    env: "OPENAI_API_KEY",
+    baseUrl: "https://api.openai.com",
+    model: "gpt-6-luna",
+    temperature: "0.7",
+    compatibility: "",
+  },
+  {
+    id: "openrouter",
+    label: "OpenRouter",
+    env: "OPENROUTER_API_KEY",
+    baseUrl: "https://openrouter.ai/api",
+    model: "openai/gpt-6-luna",
+    temperature: "0.7",
+    compatibility: "",
+  },
+  {
+    id: "alibaba",
+    label: "Alibaba",
+    env: "DASHSCOPE_API_KEY",
+    baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    model: "qwen2.5-coder-32b-instruct",
+    temperature: "0.7",
+    compatibility: "",
+  },
+  {
+    id: "commandcode",
+    label: "CommandCode",
+    env: "COMMAND_CODE_API_KEY",
+    baseUrl: "https://api.commandcode.ai/provider/v1",
+    model: "google/gemini-3.8-flash",
+    temperature: "0.7",
+    compatibility: "",
+  },
+  {
+    id: "custom",
+    label: "Custom",
+    env: "CUSTOM_PROVIDER_API_KEY",
+    baseUrl: "https://your-gateway.example",
+    model: "my-model",
+    temperature: "0.7",
+    compatibility: "openai",
+  },
+];
+---
+
+<section
+  id="config-builder"
+  class="mt-14 scroll-mt-24 border border-fg bg-page-elevated"
+  aria-labelledby="config-builder-heading"
+  data-config-builder
+  data-presets={JSON.stringify(presets)}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-fg bg-surface-300 px-5 py-3">
+    <div>
+      <p class="font-mono-article text-[10px] uppercase tracking-[0.14em] text-accent">Interactive Tool</p>
+      <h2 id="config-builder-heading" class="font-display m-0 mt-0.5 text-lg font-semibold tracking-[-0.02em] text-fg">
+        Generate <code class="font-mono-article text-[0.88em]">config.toml</code>
+      </h2>
+    </div>
+    <p class="font-mono-article text-[10px] uppercase tracking-[0.08em] text-fg-muted">
+      ~/.local/share/ncacli/config.toml
+    </p>
+  </div>
+
+  {/* Provider tabs */}
+  <div class="flex flex-wrap border-b border-border bg-page" role="tablist" aria-label="Provider preset">
+    {
+      presets.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? "true" : "false"}
+          data-cb-provider={p.id}
+          class:list={[
+            "font-mono-article min-h-11 border-r border-border px-3.5 py-2 text-[10.5px] font-medium uppercase tracking-[0.08em] transition-[color,background-color] duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent md:min-h-10",
+            i === 0
+              ? "bg-terminal-bg text-terminal-fg"
+              : "text-fg-muted hover:bg-surface-300 hover:text-fg",
+          ]}
+        >
+          {p.label}
+        </button>
+      ))
+    }
+  </div>
+
+  {/* Controls */}
+  <div class="grid gap-4 border-b border-border p-5 sm:grid-cols-2">
+    <label class="block">
+      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">Model</span>
+      <input
+        type="text"
+        data-cb-model
+        value={presets[0].model}
+        class="font-mono-article mt-1.5 min-h-11 w-full border border-border-strong bg-page px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none md:min-h-0"
+        spellcheck="false"
+        autocapitalize="none"
+        autocorrect="off"
+      />
+    </label>
+
+    <label class="block">
+      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">API key env var</span>
+      <input
+        type="text"
+        data-cb-env
+        value={presets[0].env}
+        class="font-mono-article mt-1.5 min-h-11 w-full border border-border-strong bg-page px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none md:min-h-0"
+        spellcheck="false"
+        autocapitalize="none"
+        autocorrect="off"
+      />
+      <span class="font-body mt-1 block text-[11px] text-fg-muted">Env var only. Secrets are never written to config.toml.</span>
+    </label>
+
+    <label class="block sm:col-span-2">
+      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">Base URL</span>
+      <input
+        type="url"
+        data-cb-url
+        value={presets[0].baseUrl}
+        class="font-mono-article mt-1.5 min-h-11 w-full border border-border-strong bg-page px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none md:min-h-0"
+        spellcheck="false"
+        autocapitalize="none"
+        autocorrect="off"
+      />
+    </label>
+
+    <label class="block" data-cb-compat-wrap hidden>
+      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">Compatibility</span>
+      <select
+        data-cb-compat
+        class="font-mono-article mt-1.5 w-full border border-border-strong bg-page px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none"
+      >
+        <option value="openai">openai (/v1/chat/completions)</option>
+        <option value="anthropic">anthropic (/v1/messages)</option>
+      </select>
+    </label>
+
+    <label class="block">
+      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">Temperature</span>
+      <input
+        type="number"
+        step="0.1"
+        min="0"
+        max="2"
+        data-cb-temp
+        value={presets[0].temperature}
+        class="font-mono-article mt-1.5 w-full border border-border-strong bg-page px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none"
+      />
+    </label>
+
+    <label class="block">
+      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">
+        Auto-summarize at <span data-cb-threshold-val class="text-accent">75</span>%
+      </span>
+      <input
+        type="range"
+        min="50"
+        max="95"
+        step="5"
+        value="75"
+        data-cb-threshold
+        class="mt-3 w-full accent-[#c8430e]"
+      />
+    </label>
+
+    <label class="flex min-h-11 items-center gap-2.5 sm:col-span-2">
+      <input
+        type="checkbox"
+        data-cb-thinking
+        class="h-4 w-4 accent-[#c8430e]"
+      />
+      <span class="font-mono-article text-[11px] text-fg">
+        Enable extended thinking (<code class="bg-surface-300 px-1">thinking_budget = 5120</code>)
+      </span>
+    </label>
+  </div>
+
+  {/* Generated output */}
+  <div class="bg-terminal-bg text-terminal-fg">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#090a09] px-4 py-2">
+      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-terminal-muted">
+        config.toml preview
+      </span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-cb-copy-env
+          class="font-mono-article min-h-11 border border-white/20 bg-terminal-surface px-3 py-1.5 text-[10.5px] uppercase tracking-[0.08em] text-terminal-fg transition-[color,border-color,transform] duration-150 ease-out hover:border-terminal-accent hover:text-terminal-accent active:scale-[0.97] md:min-h-8 md:px-2.5 md:py-1 md:text-[10px]"
+        >
+          Copy export
+        </button>
+        <button
+          type="button"
+          data-cb-copy-toml
+          class="font-mono-article min-h-11 border border-terminal-accent bg-terminal-accent px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0e100e] transition-[background-color,transform] duration-150 ease-out hover:bg-[#ff8a55] active:scale-[0.97] md:min-h-8 md:px-2.5 md:py-1 md:text-[10px]"
+        >
+          Copy TOML
+        </button>
+      </div>
+    </div>
+    <pre
+      class="font-mono-article m-0 overflow-x-auto p-4 text-[12px] leading-relaxed text-terminal-fg md:p-5"
+      translate="no"
+      data-cb-output
+    ></pre>
+    <p class="sr-only" data-cb-status aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+  interface Preset {
+    id: string;
+    label: string;
+    env: string;
+    baseUrl: string;
+    model: string;
+    temperature: string;
+    compatibility: string;
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-config-builder]").forEach((root) => {
+    if (root.dataset.wired === "1") return;
+    root.dataset.wired = "1";
+
+    const presets = JSON.parse(root.dataset.presets ?? "[]") as Preset[];
+    const tabBtns = root.querySelectorAll<HTMLButtonElement>("[data-cb-provider]");
+    const modelInput = root.querySelector<HTMLInputElement>("[data-cb-model]");
+    const envInput = root.querySelector<HTMLInputElement>("[data-cb-env]");
+    const urlInput = root.querySelector<HTMLInputElement>("[data-cb-url]");
+    const compatWrap = root.querySelector<HTMLElement>("[data-cb-compat-wrap]");
+    const compatSelect = root.querySelector<HTMLSelectElement>("[data-cb-compat]");
+    const tempInput = root.querySelector<HTMLInputElement>("[data-cb-temp]");
+    const thresholdInput = root.querySelector<HTMLInputElement>("[data-cb-threshold]");
+    const thresholdVal = root.querySelector<HTMLElement>("[data-cb-threshold-val]");
+    const thinkingCheck = root.querySelector<HTMLInputElement>("[data-cb-thinking]");
+    const output = root.querySelector<HTMLElement>("[data-cb-output]");
+    const copyTomlBtn = root.querySelector<HTMLButtonElement>("[data-cb-copy-toml]");
+    const copyEnvBtn = root.querySelector<HTMLButtonElement>("[data-cb-copy-env]");
+    const status = root.querySelector<HTMLElement>("[data-cb-status]");
+
+    let activeId = presets[0]?.id ?? "minimax";
+
+    function render() {
+      const model = (modelInput?.value ?? "").trim() || "MiniMax-M3.1-Flash";
+      const env = (envInput?.value ?? "").trim() || "MINIMAX_API_KEY";
+      const baseUrl = (urlInput?.value ?? "").trim() || "https://api.minimax.io/anthropic";
+      const tempRaw = Number(tempInput?.value ?? "0.7");
+      const temp = Number.isFinite(tempRaw) ? Math.min(2, Math.max(0, tempRaw)).toFixed(1) : "0.7";
+      const threshold = thresholdInput?.value ?? "75";
+      if (thresholdVal) thresholdVal.textContent = threshold;
+      const thinking = Boolean(thinkingCheck?.checked);
+      const compat = compatSelect?.value ?? "openai";
+
+      const lines = [
+        "# ~/.local/share/ncacli/config.toml",
+        "[provider]",
+        `default = "${activeId}"`,
+        "",
+        `[provider.${activeId}]`,
+      ];
+      if (activeId === "custom") {
+        lines.push(`compatibility = "${compat}"`);
+      }
+      lines.push(
+        `api_key_env = "${env}"`,
+        `base_url = "${baseUrl}"`,
+        `model = "${model}"`,
+        `temperature = ${temp}`,
+      );
+      if (thinking) {
+        lines.push("", "[model]", "enable_thinking = true", "thinking_budget = 5120");
+      }
+      lines.push(
+        "",
+        "[memory.context]",
+        "auto_detect_context_window = true",
+        `auto_summarize_threshold = ${threshold}`,
+        "enable_auto_summarize = true",
+        'smart_compaction_mode = "on"',
+      );
+
+      if (output) output.textContent = lines.join("\n");
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.cbProvider ?? "minimax";
+        const preset = presets.find((p) => p.id === id);
+        if (!preset) return;
+        activeId = preset.id;
+        tabBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.classList.toggle("bg-terminal-bg", active);
+          b.classList.toggle("text-terminal-fg", active);
+          b.classList.toggle("text-fg-muted", !active);
+          b.classList.toggle("hover:bg-surface-300", !active);
+          b.classList.toggle("hover:text-fg", !active);
+        });
+        if (modelInput) modelInput.value = preset.model;
+        if (envInput) envInput.value = preset.env;
+        if (urlInput) urlInput.value = preset.baseUrl;
+        if (tempInput) tempInput.value = preset.temperature;
+        if (compatWrap) compatWrap.hidden = preset.id !== "custom";
+        if (compatSelect && preset.compatibility) compatSelect.value = preset.compatibility;
+        render();
+      });
+    });
+
+    [modelInput, envInput, urlInput, compatSelect, tempInput, thresholdInput, thinkingCheck].forEach((el) => {
+      el?.addEventListener("input", render);
+      el?.addEventListener("change", render);
+    });
+
+    async function copyText(btn: HTMLButtonElement | null, text: string, resetLabel: string, msg: string) {
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied";
+        if (status) status.textContent = msg;
+        window.setTimeout(() => {
+          btn.textContent = resetLabel;
+          if (status) status.textContent = "";
+        }, 1800);
+      } catch {
+        if (status) status.textContent = "Could not copy automatically.";
+      }
+    }
+
+    copyTomlBtn?.addEventListener("click", () => {
+      copyText(copyTomlBtn, output?.textContent ?? "", "Copy TOML", "TOML config copied to clipboard.");
+    });
+
+    copyEnvBtn?.addEventListener("click", () => {
+      const env = (envInput?.value ?? "").trim() || "MINIMAX_API_KEY";
+      copyText(copyEnvBtn, `export ${env}="your-api-key"`, "Copy export", "Shell export copied to clipboard.");
+    });
+
+    render();
+  });
+</script>

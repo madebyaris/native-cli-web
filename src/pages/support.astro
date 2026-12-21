@@ -14,7 +14,6 @@ const breadcrumbs = {
   ],
 };
 
-// A prompt chevron and an underscore cursor, for the agent that runs in the terminal.
 const promptIcon = ["#........", ".#.......", "..#......", ".#.......", "#...####."];
 const codeIcon = [
   "...#..#...",
@@ -35,8 +34,6 @@ const hourglassIcon = [
   ".#####.",
   "#######",
 ];
-
-// A magnifier, for the search that Keenable provides.
 const searchIcon = [".###...", "#...#..", "#...#..", "#...#..", ".###...", ".....#.", "......#"];
 
 const backers = [
@@ -124,85 +121,96 @@ const otherWays = [
 >
   <SiteHeader active="support" />
 
-  <main id="main-content" class="flex-1 border-b border-border">
-    <section class="border-b border-border">
-      <div class="mx-auto max-w-3xl px-4 py-16 md:px-6 md:py-24">
-        <img
-          src="/images/nca-robot.png"
-          alt="nca robot"
-          width="512"
-          height="512"
-          class="mb-6 h-16 w-16 [image-rendering:pixelated]"
-          decoding="async"
-        />
-        <p class="font-ui mb-4 text-xs font-medium uppercase tracking-[0.2em] text-fg-muted">
+  <main id="main-content" class="flex-1">
+    <section class="blueprint-grid border-b border-fg">
+      <div class="mx-auto max-w-4xl px-4 py-14 md:px-6 md:py-20">
+        <div class="mb-6 inline-flex h-14 w-14 items-center justify-center border border-fg bg-terminal-bg p-1">
+          <img
+            src="/images/nca-robot.png"
+            alt="nca robot"
+            width="512"
+            height="512"
+            class="h-full w-full [image-rendering:pixelated]"
+            decoding="async"
+          />
+        </div>
+        <p class="font-mono-article text-[11px] uppercase tracking-[0.16em] text-fg-muted">
           Indie · Open source · No VC
         </p>
-        <h1 class="font-display text-4xl tracking-[-0.04rem] text-fg text-balance md:text-5xl">
+        <h1 class="font-display mt-3 text-4xl font-semibold tracking-[-0.04em] text-fg text-balance md:text-5xl">
           Help keep <span class="text-accent" translate="no">nca</span> alive.
         </h1>
-        <p class="font-body mt-5 text-lg leading-relaxed text-fg-muted">
+        <p class="font-body mt-4 max-w-2xl text-lg leading-relaxed text-fg-muted">
           nca is built and maintained by one indie developer in Indonesia. Sponsorship pays for the time it takes to ship
           releases, write docs, fix bugs, and keep the project free for everyone.
         </p>
       </div>
     </section>
 
-    <div class="mx-auto max-w-3xl px-4 py-16 md:px-6 md:py-20">
+    <div class="mx-auto max-w-4xl space-y-16 px-4 py-14 md:px-6 md:py-20">
       <section>
-        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted">Who backs nca</h2>
-        <ul class="mt-6 divide-y divide-border border-y border-border">
+        <h2 class="font-mono-article text-[11px] font-medium uppercase tracking-[0.14em] text-fg">01 / Who backs nca</h2>
+        <ul class="mt-5 divide-y divide-border border border-fg bg-page-elevated">
           {
             backers.map((b) => (
-              <li class="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+              <li class="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
                 <div class="flex min-w-0 gap-4">
                   <PixelIcon
                     rows={b.icon}
-                    class={`mt-1.5 h-7 w-7 shrink-0 ${b.status === "Current" ? "text-accent" : "text-fg-muted/50"}`}
+                    class={`mt-1 h-6 w-6 shrink-0 ${b.status === "Current" ? "text-accent" : "text-fg-muted/45"}`}
                   />
                   <div>
-                  <p class="font-display text-xl text-fg">
-                    <a
-                      href={b.href}
-                      class="underline decoration-accent/35 underline-offset-4 hover:text-accent-hover"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {b.name}
-                    </a>
-                    {b.also ? <span> and {b.also}</span> : null}
-                  </p>
-                  <p class="font-body mt-1 text-sm text-fg-muted">{b.body}</p>
+                    <p class="font-display text-lg font-semibold text-fg">
+                      <a
+                        href={b.href}
+                        class="underline decoration-accent/35 underline-offset-4 hover:text-accent"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {b.name}
+                      </a>
+                      {b.also ? <span> and {b.also}</span> : null}
+                    </p>
+                    <p class="font-body mt-1 text-sm text-fg-muted">{b.body}</p>
                   </div>
                 </div>
-                <p class="font-ui shrink-0 text-xs font-medium uppercase tracking-wider text-fg-muted">{b.status}</p>
+                <p
+                  class:list={[
+                    "font-mono-article shrink-0 border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em]",
+                    b.status === "Current"
+                      ? "border-accent/40 bg-accent-soft text-accent"
+                      : "border-border bg-surface-300 text-fg-muted",
+                  ]}
+                >
+                  {b.status}
+                </p>
               </li>
             ))
           }
         </ul>
       </section>
 
-      <section class="mt-16">
-        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted">Sponsor directly</h2>
-        <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <section>
+        <h2 class="font-mono-article text-[11px] font-medium uppercase tracking-[0.14em] text-fg">02 / Sponsor directly</h2>
+        <div class="mt-5 grid gap-px border border-fg bg-border md:grid-cols-2">
           {
             ways.map((w) => (
-              <article class="flex flex-col rounded-md border border-border bg-page p-6 shadow-[var(--shadow-ambient)]">
+              <article class="flex flex-col bg-page-elevated p-6 md:p-7">
                 <div class="flex items-center gap-3">
-                  <PixelIcon rows={w.icon} class={`h-7 w-7 shrink-0 ${w.accent ? "text-accent" : "text-fg-muted"}`} />
-                  <h3 class="font-display text-xl text-fg">{w.title}</h3>
+                  <PixelIcon rows={w.icon} class={`h-6 w-6 shrink-0 ${w.accent ? "text-accent" : "text-fg-muted"}`} />
+                  <h3 class="font-display text-xl font-semibold text-fg">{w.title}</h3>
                 </div>
                 <p class="font-body mt-3 flex-1 text-sm leading-relaxed text-fg-muted">{w.body}</p>
-                <p class="font-ui mt-4 text-xs uppercase tracking-wider text-fg-muted">{w.note}</p>
+                <p class="font-mono-article mt-4 text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{w.note}</p>
                 <a
                   href={w.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   class:list={[
-                    "font-ui mt-5 inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                    "font-mono-article mt-5 inline-flex items-center justify-center border px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                     w.accent
-                      ? "bg-accent text-page hover:bg-accent-hover"
-                      : "border border-border bg-surface-300 text-fg hover:border-border-strong hover:text-accent-hover",
+                      ? "border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover"
+                      : "border-fg bg-page text-fg hover:border-accent hover:text-accent",
                   ]}
                 >
                   {w.label} →
@@ -213,39 +221,38 @@ const otherWays = [
         </div>
       </section>
 
-      <section class="mt-16">
-        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted">Where the money goes</h2>
+      <section>
+        <h2 class="font-mono-article border-b border-border pb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-fg">
+          03 / Where the money goes
+        </h2>
         <ul class="mt-5 space-y-3 text-fg-muted">
           <li class="font-body flex gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true"></span>
             <span>Time to ship features, fix bugs, and respond to issues across the nca repo.</span>
           </li>
           <li class="font-body flex gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true"></span>
             <span>Documentation, the website, and the install pipeline that keeps everything reproducible.</span>
           </li>
           <li class="font-body flex gap-3">
-            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-            <span
-              >Maintenance on related open-source work — RankMySEO, agent-orchestration, and other Native CLI ecosystem
-              tools.</span
-            >
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true"></span>
+            <span>Maintenance on related open-source work — RankMySEO, agent-orchestration, and other Native CLI ecosystem tools.</span>
           </li>
         </ul>
       </section>
 
-      <section class="mt-16">
-        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted">No budget? Still helpful</h2>
-        <div class="mt-5 grid gap-4 md:grid-cols-3">
+      <section>
+        <h2 class="font-mono-article text-[11px] font-medium uppercase tracking-[0.14em] text-fg">04 / No budget? Still helpful</h2>
+        <div class="mt-5 grid gap-px border border-fg bg-border md:grid-cols-3">
           {
             otherWays.map((o) => (
               <a
                 href={o.href}
                 target={o.href.startsWith("http") ? "_blank" : undefined}
                 rel={o.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                class="block rounded-md border border-border bg-surface-400/40 p-5 transition-colors hover:border-border-strong"
+                class="block bg-page-elevated p-5 transition-colors hover:bg-surface-300"
               >
-                <p class="font-ui text-sm font-medium text-fg">{o.title}</p>
+                <p class="font-display text-sm font-semibold text-fg">{o.title} →</p>
                 <p class="font-body mt-2 text-sm text-fg-muted">{o.body}</p>
               </a>
             ))
@@ -253,25 +260,23 @@ const otherWays = [
         </div>
       </section>
 
-      <section class="mt-16 rounded-md border border-border bg-surface-400/40 p-6">
-        <p class="font-display text-xl text-fg">Companies using nca?</p>
-        <p class="font-body mt-3 text-sm leading-relaxed text-fg-muted">
-          If your team relies on nca in day-to-day work, a recurring sponsorship at a tier that reflects that usage helps
-          the project stay maintained at the pace you need. Reach out via
+      <section class="border border-fg bg-surface-300 p-6 md:p-7">
+        <p class="font-display text-xl font-semibold text-fg">Companies using nca?</p>
+        <p class="font-body mt-2.5 text-sm leading-relaxed text-fg-muted">
+          If your team relies on nca in day-to-day work, a recurring sponsorship helps the project stay maintained at the pace you need. Reach out via
           <a
             href={`${GITHUB_REPO}/issues`}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-medium text-accent underline decoration-accent/35 underline-offset-[3px] hover:text-accent-hover"
-            >GitHub issues</a
-          > if you'd like to discuss custom support.
+            class="font-medium text-accent underline decoration-accent/40 underline-offset-[3px] hover:text-accent-hover"
+          >GitHub issues</a> to discuss custom support.
         </p>
       </section>
 
-      <p class="mt-16 text-center">
+      <p class="text-center">
         <a
           href="/"
-          class="font-ui text-sm font-medium text-accent underline decoration-accent/35 underline-offset-4 hover:text-accent-hover"
+          class="font-mono-article text-[11px] uppercase tracking-[0.1em] text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-hover"
         >
           Back to home
         </a>

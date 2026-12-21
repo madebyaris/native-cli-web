@@ -1,6 +1,5 @@
 ---
 interface Props {
-  /** Compact inline style for hero CTAs vs full install block */
   variant?: "block" | "compact";
 }
 
@@ -8,39 +7,25 @@ const { variant = "block" } = Astro.props;
 const cmd = "curl -fsSL https://nca-cli.com/install | bash";
 ---
 
-{
-  variant === "block" ? (
-    <div class="install-copy flex max-w-full flex-col items-stretch gap-4 border border-border bg-terminal-bg p-6 text-left md:flex-row md:items-center md:justify-between md:p-8">
-      <code class="font-mono-article break-all text-sm text-terminal-fg md:text-base" translate="no">
-        <span class="text-terminal-accent">$ </span>{cmd}
-      </code>
-      <button
-        type="button"
-        class="copy-install-btn font-ui shrink-0 rounded-md border border-border bg-surface-300 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-border-strong hover:text-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        data-copy={cmd}
-        aria-label="Copy install command"
-      >
-        Copy
-      </button>
-      <span class="sr-only" data-copy-status aria-live="polite"></span>
-    </div>
-  ) : (
-    <div class="install-copy flex flex-col gap-4 border border-border bg-terminal-bg p-5 md:flex-row md:items-center md:justify-between md:p-6">
-      <code class="font-mono-article break-all text-sm text-terminal-fg md:text-base" translate="no">
-        <span class="text-terminal-accent">$ </span>{cmd}
-      </code>
-      <button
-        type="button"
-        class="copy-install-btn font-ui shrink-0 rounded-md border border-border bg-surface-300 px-4 py-2.5 text-sm font-medium text-fg transition-colors hover:text-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        data-copy={cmd}
-        aria-label="Copy install command"
-      >
-        Copy
-      </button>
-      <span class="sr-only" data-copy-status aria-live="polite"></span>
-    </div>
-  )
-}
+<div
+  class:list={[
+    "install-copy bp-frame flex max-w-full flex-col items-stretch gap-3 border border-fg bg-terminal-bg text-left sm:flex-row sm:items-center sm:justify-between",
+    variant === "block" ? "p-4 md:p-5" : "p-3.5 md:p-4",
+  ]}
+>
+  <code class="font-mono-article min-w-0 break-all text-[13px] text-terminal-fg md:text-[14px]" translate="no">
+    <span class="text-terminal-accent">$ </span>{cmd}
+  </code>
+  <button
+    type="button"
+    class="copy-install-btn font-mono-article shrink-0 border border-white/25 bg-terminal-surface px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-terminal-fg transition-colors hover:border-terminal-accent hover:text-terminal-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-accent"
+    data-copy={cmd}
+    aria-label="Copy install command"
+  >
+    Copy
+  </button>
+  <span class="sr-only" data-copy-status aria-live="polite"></span>
+</div>
 
 <script>
   function wireCopy(root: ParentNode = document) {
@@ -49,18 +34,20 @@ const cmd = "curl -fsSL https://nca-cli.com/install | bash";
       btn.dataset.wired = "1";
       btn.addEventListener("click", async () => {
         const text = btn.dataset.copy ?? "";
-        const status = btn.parentElement?.querySelector("[data-copy-status]");
+        const status = btn.closest(".install-copy, [data-install-tabs]")?.querySelector("[data-copy-status]");
         try {
           await navigator.clipboard.writeText(text);
           const prev = btn.textContent;
           btn.textContent = "Copied";
-          if (status) status.textContent = "Install command copied to clipboard.";
+          btn.classList.add("border-terminal-success", "text-terminal-success");
+          if (status) status.textContent = "Command copied to clipboard.";
           window.setTimeout(() => {
             btn.textContent = prev ?? "Copy";
+            btn.classList.remove("border-terminal-success", "text-terminal-success");
             if (status) status.textContent = "";
-          }, 2000);
+          }, 1800);
         } catch {
-          if (status) status.textContent = "Could not copy. Select the command and copy manually.";
+          if (status) status.textContent = "Could not copy. Select the command manually.";
         }
       });
     });

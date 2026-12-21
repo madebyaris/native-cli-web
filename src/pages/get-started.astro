@@ -34,50 +34,57 @@ function assetUrl(target: string, archive: string) {
 >
   <SiteHeader active="install" />
 
-  <main id="main-content" class="flex-1 border-b border-border">
-    <div class="mx-auto max-w-3xl px-4 py-16 md:px-6 md:py-24">
-      <h1 class="font-display text-4xl tracking-[-0.04rem] text-fg text-balance md:text-5xl">
-        Install <span class="text-accent" translate="no">nca</span>
-      </h1>
-      <p class="font-body mt-5 text-lg text-fg-muted">
-        One command on macOS and Linux. Detects your platform, downloads the latest release from GitHub, and installs to
-        <code class="font-mono-article rounded-sm bg-surface-400 px-1 text-[0.95em]">/usr/local/bin</code>.
-      </p>
-
-      <section class="mt-14">
-        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted">One-line install</h2>
-        <div class="mt-4">
+  <main id="main-content" class="flex-1">
+    <section class="blueprint-grid border-b border-fg">
+      <div class="mx-auto max-w-4xl px-4 py-14 md:px-6 md:py-20">
+        <p class="font-mono-article text-[11px] uppercase tracking-[0.14em] text-accent">
+          Setup · v{NCA_VERSION}
+        </p>
+        <h1 class="font-display mt-3 text-4xl font-semibold tracking-[-0.04em] text-fg text-balance md:text-5xl">
+          Install <span class="text-accent" translate="no">nca</span>
+        </h1>
+        <p class="font-body mt-4 max-w-2xl text-lg text-fg-muted">
+          One command on macOS and Linux. Detects your platform, downloads the latest release from GitHub, and installs to
+          <code class="font-mono-article border border-border bg-surface-300 px-1 text-[0.9em] text-fg">/usr/local/bin</code>.
+        </p>
+        <div class="mt-8">
           <CopyInstall variant="compact" />
         </div>
         <p class="font-body mt-4 text-sm text-fg-muted">
-          Set <code class="font-mono-article text-[0.9em]">NCA_INSTALL_DIR</code> to change the install path from the
-          default. After install, run <code class="font-mono-article text-[0.9em]">nca doctor</code> to verify provider
-          readiness, then open a project directory and type <code class="font-mono-article text-[0.9em]">nca</code>.
+          Set <code class="font-mono-article border border-border bg-surface-300 px-1 text-[0.9em]">NCA_INSTALL_DIR</code> to change the install path. After install, run <code class="font-mono-article border border-border bg-surface-300 px-1 text-[0.9em]">nca doctor</code> to verify provider readiness.
         </p>
-      </section>
+      </div>
+    </section>
 
-      <section class="mt-14">
-        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted">GitHub Releases</h2>
-        <p class="font-body mt-4 text-fg-muted">
-          Pre-built binaries for every release are on the{" "}
+    <div class="mx-auto max-w-4xl space-y-16 px-4 py-14 md:px-6 md:py-20">
+      <section>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
+          <h2 class="font-mono-article text-[11px] font-medium uppercase tracking-[0.14em] text-fg">
+            01 / GitHub Releases
+          </h2>
           <a
             href={`${GITHUB_REPO}/releases`}
-            class="font-medium text-accent underline decoration-accent/35 underline-offset-[3px] hover:text-accent-hover"
+            class="font-mono-article text-[11px] uppercase tracking-[0.08em] text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-hover"
             target="_blank"
-            rel="noopener noreferrer">Releases page</a
-          >. Windows: download the matching <code class="font-mono-article text-[0.9em]">.zip</code> and put <code class="font-mono-article text-[0.9em]">nca.exe</code> on your <code class="font-mono-article text-[0.9em]">PATH</code>.
+            rel="noopener noreferrer"
+          >
+            All releases ↗
+          </a>
+        </div>
+        <p class="font-body mt-4 text-sm text-fg-muted">
+          Pre-built binaries for every release. On Windows, download the <code class="font-mono-article bg-surface-400 px-1 text-[0.9em]">.zip</code> and put <code class="font-mono-article bg-surface-400 px-1 text-[0.9em]">nca.exe</code> on your <code class="font-mono-article bg-surface-400 px-1 text-[0.9em]">PATH</code>.
         </p>
-        <ul class="mt-6 space-y-2" role="list">
+        <ul class="mt-6 divide-y divide-border border border-fg bg-page-elevated" role="list">
           {
             platforms.map((p) => (
-              <li class="font-ui flex flex-col gap-3 rounded-md border border-border bg-surface-400/60 px-4 py-3 sm:flex-row sm:items-center">
-                <span class="text-sm font-medium text-fg sm:w-44">{p.name}</span>
+              <li class="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center">
+                <span class="font-display text-sm font-semibold text-fg sm:w-48">{p.name}</span>
                 <span class="font-mono-article min-w-0 flex-1 text-xs text-fg-muted">
                   {p.target} · {p.archive}
                 </span>
                 <a
                   href={assetUrl(p.target, p.archive)}
-                  class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-border bg-page px-3 text-sm font-semibold text-fg hover:border-border-strong hover:text-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  class="font-mono-article inline-flex min-h-11 shrink-0 items-center justify-center border border-fg bg-page px-3.5 text-[11px] font-medium uppercase tracking-[0.08em] text-fg transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-accent hover:bg-accent hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:min-h-9"
                 >
                   Download
                   <span class="sr-only"> {p.name}</span>
@@ -88,10 +95,12 @@ function assetUrl(target: string, archive: string) {
         </ul>
       </section>
 
-      <section class="mt-14">
-        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted">Build from source</h2>
+      <section>
+        <h2 class="font-mono-article border-b border-border pb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-fg">
+          02 / Build from source
+        </h2>
         <p class="font-body mt-4 text-sm text-fg-muted">Requires Rust edition 2024 and a recent toolchain.</p>
-        <div class="mt-4 overflow-x-auto rounded-md border border-border bg-terminal-bg p-5">
+        <div class="bp-frame mt-4 overflow-x-auto border border-fg bg-terminal-bg p-5">
           <pre
             class="font-mono-article text-[13px] leading-relaxed text-terminal-fg"
             translate="no"><span class="text-terminal-accent">$</span> git clone https://github.com/madebyaris/native-cli-ai.git
@@ -101,13 +110,15 @@ function assetUrl(target: string, archive: string) {
         </div>
       </section>
 
-      <section class="mt-14">
-        <h2 class="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-fg-muted">Quick start</h2>
-        <div class="mt-4 overflow-x-auto rounded-md border border-border bg-terminal-bg p-5">
+      <section>
+        <h2 class="font-mono-article border-b border-border pb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-fg">
+          03 / Quick start
+        </h2>
+        <div class="bp-frame mt-4 overflow-x-auto border border-fg bg-terminal-bg p-5">
           <pre
             class="font-mono-article text-[13px] leading-relaxed text-terminal-fg"
             translate="no"><span class="text-terminal-muted"># Configure a provider</span>
-<span class="text-terminal-accent">$</span> export MINIMAX_API_KEY=<span class="text-fg">"your-api-key"</span>
+<span class="text-terminal-accent">$</span> export MINIMAX_API_KEY=<span class="text-[#f5c26b]">"your-api-key"</span>
 
 <span class="text-terminal-muted"># Interactive CLI</span>
 <span class="text-terminal-accent">$</span> nca
@@ -116,29 +127,22 @@ function assetUrl(target: string, archive: string) {
 <span class="text-terminal-accent">$</span> nca --no-tui
 
 <span class="text-terminal-muted"># One-shot</span>
-<span class="text-terminal-accent">$</span> nca run --prompt <span class="text-fg">"Explain this repository"</span>
+<span class="text-terminal-accent">$</span> nca run --prompt <span class="text-[#f5c26b]">"Explain this repository"</span>
 
 <span class="text-terminal-muted"># Detached session</span>
-<span class="text-terminal-accent">$</span> nca spawn --prompt <span class="text-fg">"Inspect the repo and draft a plan"</span>
+<span class="text-terminal-accent">$</span> nca spawn --prompt <span class="text-[#f5c26b]">"Inspect the repo and draft a plan"</span>
 
 <span class="text-terminal-muted"># Inspect &amp; attach</span>
 <span class="text-terminal-accent">$</span> nca sessions
 <span class="text-terminal-accent">$</span> nca status &lt;session_id&gt;
 <span class="text-terminal-accent">$</span> nca attach &lt;session_id&gt;</pre>
         </div>
-        <p class="font-ui mt-6 text-sm text-fg-muted">
-          Next: <a href="/docs/getting-started/" class="font-medium text-accent underline decoration-accent/35 underline-offset-4 hover:text-accent-hover">Getting started</a> · <a href="/docs/providers/" class="font-medium text-accent underline decoration-accent/35 underline-offset-4 hover:text-accent-hover">Providers</a>
+        <p class="font-mono-article mt-6 flex flex-wrap gap-5 text-[11px] uppercase tracking-[0.1em]">
+          <a href="/docs/getting-started/" class="text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-hover">Getting started →</a>
+          <a href="/docs/providers/" class="text-fg-muted underline decoration-border-strong underline-offset-4 hover:text-fg">Providers</a>
+          <a href="/" class="text-fg-muted underline decoration-border-strong underline-offset-4 hover:text-fg">Back to home</a>
         </p>
       </section>
-
-      <p class="mt-14 text-center">
-        <a
-          href="/"
-          class="font-ui text-sm font-medium text-accent underline decoration-accent/35 underline-offset-4 hover:text-accent-hover"
-        >
-          Back to home
-        </a>
-      </p>
     </div>
   </main>
 

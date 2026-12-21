@@ -187,6 +187,17 @@ function mentionAlibaba(file, md) {
     );
 }
 
+/**
+ * Upstream overview still lists an old v0.5 release line. Keep it aligned with Cargo.toml.
+ * @param {string} file
+ * @param {string} md
+ * @param {string} version
+ */
+function syncOverviewVersion(file, md, version) {
+  if (file !== "index.md" && file !== "overview.md") return md;
+  return md.replace(/\*\*Current release:\s*v[0-9.]+\*\*/i, `**Current release: v${version}**`);
+}
+
 /** @param {string} md */
 function rewriteLinks(md) {
   return md.replace(/\]\(\.\/([^)]+\.md)(#[^)]*)?\)/g, (_, path, hash) => {
@@ -257,7 +268,7 @@ async function syncInstall() {
   return fetchVersion();
 }
 
-async function syncDocs() {
+async function syncDocs(version) {
   await mkdir(OUT, { recursive: true });
   for (const d of DOCS) {
     const url = `${BASE}/${d.file}`;
@@ -271,6 +282,7 @@ async function syncDocs() {
     body = creditKeenable(d.file, body);
     body = notePickerSearch(d.file, body);
     body = mentionAlibaba(d.file, body);
+    body = syncOverviewVersion(d.file, body, version);
     const outFile = d.out ?? d.file;
     const fm = `---
 title: "${escapeYaml(d.title)}"
@@ -288,7 +300,7 @@ async function main() {
   const version = await syncInstall();
   await bumpConstsVersion(CONSTS_PATH, version);
   await bumpPackageVersion(PACKAGE_PATH, version);
-  await syncDocs();
+  await syncDocs(version);
   console.log(`\nSynced upstream @ ${REF} → v${version}`);
 }
 

@@ -1,0 +1,128 @@
+---
+import { GITHUB_REPO, NCA_VERSION } from "../consts";
+
+const tabs = [
+  {
+    id: "unix",
+    label: "macOS / Linux",
+    command: "curl -fsSL https://nca-cli.com/install | bash",
+    note: "Installs latest release binary to /usr/local/bin",
+  },
+  {
+    id: "windows",
+    label: "Windows",
+    command: `Invoke-WebRequest -Uri "${GITHUB_REPO}/releases/download/v${NCA_VERSION}/nca-x86_64-pc-windows-msvc.zip" -OutFile nca.zip`,
+    note: "Unzip and place nca.exe on your PATH",
+  },
+  {
+    id: "cargo",
+    label: "Source",
+    command: "git clone https://github.com/madebyaris/native-cli-ai.git && cd native-cli-ai && cargo build --release",
+    note: "Requires Rust edition 2024 toolchain",
+  },
+];
+---
+
+<div class="border border-fg bg-page-elevated" data-install-tabs>
+  <div class="flex items-stretch justify-between border-b border-border bg-surface-300">
+    <div class="flex min-w-0 flex-wrap" role="tablist" aria-label="Install method">
+      {
+        tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`install-tab-${tab.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-controls={`install-panel-${tab.id}`}
+            data-install-tab={tab.id}
+            data-copy={tab.command}
+            class:list={[
+              "font-mono-article min-h-11 border-r border-border px-3 py-2 text-[10.5px] font-medium uppercase tracking-[0.08em] transition-[color,background-color] duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:px-3.5 md:min-h-10",
+              i === 0
+                ? "bg-terminal-bg text-terminal-fg"
+                : "text-fg-muted hover:bg-surface-400 hover:text-fg",
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+    <button
+      type="button"
+      class="copy-tab-btn font-mono-article min-h-11 shrink-0 border-l border-border bg-page-elevated px-3.5 py-2 text-[10.5px] font-medium uppercase tracking-[0.08em] text-fg transition-[color,background-color,transform] duration-150 ease-out hover:bg-accent hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent md:min-h-10"
+      data-active-copy={tabs[0].command}
+      aria-label="Copy install command"
+    >
+      Copy
+    </button>
+  </div>
+
+  {
+    tabs.map((tab, i) => (
+      <div
+        id={`install-panel-${tab.id}`}
+        role="tabpanel"
+        aria-labelledby={`install-tab-${tab.id}`}
+        data-install-panel={tab.id}
+        hidden={i !== 0}
+        class="bg-terminal-bg px-3.5 py-3"
+      >
+        <code class="font-mono-article block overflow-x-auto break-words text-[12px] leading-relaxed text-terminal-fg sm:text-[12px] sm:whitespace-nowrap" translate="no">
+          <span class="text-terminal-accent">$ </span>{tab.command}
+        </code>
+        <p class="font-mono-article mt-2 text-[10px] text-terminal-muted">{tab.note}</p>
+      </div>
+    ))
+  }
+  <span class="sr-only" data-copy-status aria-live="polite"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-install-tabs]").forEach((root) => {
+    if (root.dataset.wired === "1") return;
+    root.dataset.wired = "1";
+
+    const tabBtns = root.querySelectorAll<HTMLButtonElement>("[data-install-tab]");
+    const panels = root.querySelectorAll<HTMLElement>("[data-install-panel]");
+    const copyBtn = root.querySelector<HTMLButtonElement>(".copy-tab-btn");
+    const status = root.querySelector("[data-copy-status]");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.installTab;
+        const cmd = btn.dataset.copy ?? "";
+        if (copyBtn) copyBtn.dataset.activeCopy = cmd;
+        tabBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.classList.toggle("bg-terminal-bg", active);
+          b.classList.toggle("text-terminal-fg", active);
+          b.classList.toggle("text-fg-muted", !active);
+          b.classList.toggle("hover:bg-surface-400", !active);
+          b.classList.toggle("hover:text-fg", !active);
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.installPanel !== target;
+        });
+      });
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const text = copyBtn.dataset.activeCopy ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Copied";
+        copyBtn.classList.add("bg-success", "text-white");
+        if (status) status.textContent = "Install command copied to clipboard.";
+        window.setTimeout(() => {
+          copyBtn.textContent = "Copy";
+          copyBtn.classList.remove("bg-success", "text-white");
+          if (status) status.textContent = "";
+        }, 1800);
+      } catch {
+        if (status) status.textContent = "Could not copy. Select the command manually.";
+      }
+    });
+  });
+</script>

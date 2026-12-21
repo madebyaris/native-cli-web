@@ -3,6 +3,7 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import { getCollection, render } from "astro:content";
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import ConfigBuilder from "../../components/ConfigBuilder.astro";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_URL, absoluteOgImageUrl } from "../../consts";
 
 export async function getStaticPaths() {
@@ -27,6 +28,7 @@ const pageDesc =
   entry.data.description ??
   `${entry.data.title} documentation for nca, the Rust-native terminal AI coding agent.`;
 const pageUrl = `${SITE_URL}/docs/${entry.id}/`;
+const markdownUrl = `/docs/${entry.id}.md`;
 const docFile = join(process.cwd(), "src/content/docs", `${entry.id}.md`);
 const dateModified = statSync(docFile).mtime.toISOString();
 
@@ -76,6 +78,7 @@ const jsonLdExtra = [
   entries={all}
   currentId={entry.id}
   sections={sections}
+  markdownUrl={markdownUrl}
   ogType="article"
   jsonLdExtra={jsonLdExtra}
 >
@@ -83,15 +86,17 @@ const jsonLdExtra = [
     <Content />
   </article>
 
+  {entry.id === "providers" && <ConfigBuilder />}
+
   <nav
     class="font-ui mt-14 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between"
     aria-label="Docs pagination"
   >
     {
       prev ? (
-        <a href={`/docs/${prev.id}/`} class="text-sm text-fg-muted hover:text-accent-hover">
-          <span class="block text-[11px] font-semibold uppercase tracking-[0.16em]">Previous</span>
-          <span class="mt-1 block">{prev.data.title}</span>
+        <a href={`/docs/${prev.id}/`} class="text-sm text-fg-muted hover:text-accent">
+          <span class="font-mono-article block text-[10.5px] font-medium uppercase tracking-[0.14em]">← Previous</span>
+          <span class="font-display mt-1 block font-semibold">{prev.data.title}</span>
         </a>
       ) : (
         <span></span>
@@ -99,9 +104,9 @@ const jsonLdExtra = [
     }
     {
       next ? (
-        <a href={`/docs/${next.id}/`} class="text-sm font-medium text-fg hover:text-accent-hover sm:text-right">
-          <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">Next</span>
-          <span class="mt-1 block">{next.data.title}</span>
+        <a href={`/docs/${next.id}/`} class="text-sm text-fg hover:text-accent sm:text-right">
+          <span class="font-mono-article block text-[10.5px] font-medium uppercase tracking-[0.14em] text-accent">Next →</span>
+          <span class="font-display mt-1 block font-semibold">{next.data.title}</span>
         </a>
       ) : (
         <span></span>

@@ -23,7 +23,18 @@ Settings merge in order: **defaults → global → workspace → environment var
 
 ```toml
 [provider]
-default = "minimax"   # "minimax" | "openrouter" | "anthropic" | "openai"
+default = "minimax"   # "minimax" | "openrouter" | "anthropic" | "openai" | "alibaba" | "commandcode" | "custom"
+# Shorthand aliases are also supported:
+# name = "commandcode"
+# model = "google/gemini-3.8-flash"
+
+[provider.commandcode]
+api_key_env = "COMMAND_CODE_API_KEY"          # Env-only; never written to config
+base_url = "https://api.commandcode.ai/provider/v1"
+model = "google/gemini-3.8-flash"
+# temperature = 0.7
+# top_p = 0.9
+# reasoning_effort = "low"
 
 [provider.minimax]
 api_key_env = "MINIMAX_API_KEY"     # Environment variable to read
@@ -230,6 +241,7 @@ Keenable ([keenable.ai](https://keenable.ai)) sponsors nca by providing its sear
 | Backend | Needs a key | Env fallback | Notes |
 |---|---|---|---|
 | `keenable` | no (optional) | `KEENABLE_API_KEY` | Primary keyless search API; a key selects its authenticated endpoint |
+| `parallel` | no | — | Opt-in search through Parallel's public MCP server |
 | `exa` | yes | `EXA_API_KEY` | Neural search with extracted highlights |
 | `tavily` | yes | `TAVILY_API_KEY` | `search_depth = "basic"` |
 | `serper` | yes | `SERPER_API_KEY` | Google results via Serper |
@@ -244,6 +256,19 @@ results, nca tries keyed APIs when their keys are configured, then the keyless H
 scrapers. Scraper results are accepted only when the query is visible in them, so a decoy
 response is rejected instead of being handed to the model as fact. When every backend
 fails, `web_search` returns an error naming each one rather than an empty result.
+
+To try Parallel first with Keenable as a fallback, set:
+
+```toml
+[web]
+search_backends = ["parallel", "keenable"]
+```
+
+When nca reaches `parallel` in the list, it sends the search query to
+`https://mcp.parallel.ai/mcp` as both the objective and the search query. These
+requests are anonymous and use the versioned `nca` User-Agent so Parallel can
+measure aggregate usage. The browser User-Agent setting applies to the other
+search backends.
 
 ### Using the editor's search in ACP mode
 
