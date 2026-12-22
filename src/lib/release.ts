@@ -12,8 +12,8 @@ const FALLBACK: ReleaseInfo = {
   version: NCA_VERSION,
   tag: `v${NCA_VERSION}`,
   url: `${GITHUB_REPO}/releases/tag/v${NCA_VERSION}`,
-  summary: "Adds recommended option markers for ask_question, fixes ACP question forms, and restructures the README.",
-  publishedDate: "2026-12-06",
+  summary: "A friendlier TUI, isolated subagents that commit their work, and readable terminal output.",
+  publishedDate: "2026-12-22",
 };
 
 function cleanReleaseBody(body: string): string {
@@ -40,7 +40,7 @@ function cleanReleaseBody(body: string): string {
 
 /**
  * Fetches the matching GitHub release notes at build time with a tight timeout.
- * Falls back to static verified v0.69.0 copy if GitHub is unreachable or rate-limited.
+ * Falls back to static verified v0.70.0 copy if GitHub is unreachable or rate-limited.
  */
 export async function getLatestReleaseInfo(): Promise<ReleaseInfo> {
   const controller = new AbortController();

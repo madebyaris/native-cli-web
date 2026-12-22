@@ -1,24 +1,14 @@
 ---
-interface Props {
-  variant?: "block" | "compact";
-}
-
-const { variant = "block" } = Astro.props;
 const cmd = "curl -fsSL https://nca-cli.com/install | bash";
 ---
 
-<div
-  class:list={[
-    "install-copy bp-frame flex max-w-full flex-col items-stretch gap-3 border border-fg bg-terminal-bg text-left sm:flex-row sm:items-center sm:justify-between",
-    variant === "block" ? "p-4 md:p-5" : "p-3.5 md:p-4",
-  ]}
->
-  <code class="font-mono-article min-w-0 break-all text-[13px] text-terminal-fg md:text-[14px]" translate="no">
-    <span class="text-terminal-accent">$ </span>{cmd}
+<div class="install-copy on-ink frame frame-ink flex max-w-full flex-col gap-3 bg-ink-surface p-3 text-left sm:flex-row sm:items-center sm:justify-between sm:pl-5">
+  <code class="min-w-0 break-words font-mono text-[13px] text-paper md:text-sm" translate="no">
+    <span class="select-none text-signal">$ </span>{cmd}
   </code>
   <button
     type="button"
-    class="copy-install-btn font-mono-article shrink-0 border border-white/25 bg-terminal-surface px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-terminal-fg transition-colors hover:border-terminal-accent hover:text-terminal-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-accent"
+    class="copy-install-btn btn btn-accent shrink-0 sm:min-w-24"
     data-copy={cmd}
     aria-label="Copy install command"
   >
@@ -28,31 +18,23 @@ const cmd = "curl -fsSL https://nca-cli.com/install | bash";
 </div>
 
 <script>
-  function wireCopy(root: ParentNode = document) {
-    root.querySelectorAll<HTMLButtonElement>(".copy-install-btn").forEach((btn) => {
-      if (btn.dataset.wired === "1") return;
-      btn.dataset.wired = "1";
-      btn.addEventListener("click", async () => {
-        const text = btn.dataset.copy ?? "";
-        const status = btn.closest(".install-copy, [data-install-tabs]")?.querySelector("[data-copy-status]");
-        try {
-          await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
-          btn.textContent = "Copied";
-          btn.classList.add("border-terminal-success", "text-terminal-success");
-          if (status) status.textContent = "Command copied to clipboard.";
-          window.setTimeout(() => {
-            btn.textContent = prev ?? "Copy";
-            btn.classList.remove("border-terminal-success", "text-terminal-success");
-            if (status) status.textContent = "";
-          }, 1800);
-        } catch {
-          if (status) status.textContent = "Could not copy. Select the command manually.";
-        }
-      });
+  document.querySelectorAll<HTMLButtonElement>(".copy-install-btn").forEach((btn) => {
+    let reset = 0;
+    btn.addEventListener("click", async () => {
+      const status = btn.closest(".install-copy")?.querySelector("[data-copy-status]");
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        btn.textContent = "Copied ✓";
+        if (status) status.textContent = "Command copied to clipboard.";
+      } catch {
+        if (status) status.textContent = "Could not copy. Select the command manually.";
+        return;
+      }
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        btn.textContent = "Copy";
+        if (status) status.textContent = "";
+      }, 1800);
     });
-  }
-
-  wireCopy();
-  document.addEventListener("astro:page-load", () => wireCopy());
+  });
 </script>

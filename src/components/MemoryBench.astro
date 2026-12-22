@@ -2,69 +2,41 @@
 import { GITHUB_REPO } from "../consts";
 
 const rows = [
-  { name: "nca", mb: 6.4, note: "Rust binary", highlight: true },
-  { name: "Grok CLI", mb: 59, note: "Same test run", highlight: false },
-  { name: "Claude Code", mb: 162, note: "Same test run", highlight: false },
+  { name: "nca", mb: 6.4, highlight: true },
+  { name: "Grok CLI", mb: 59, highlight: false },
+  { name: "Claude Code", mb: 162, highlight: false },
 ];
-const maxMb = 162;
 ---
 
-<figure
-  id="memory-bench"
-  class="bp-target-highlight m-0 scroll-mt-24 border border-fg bg-page-elevated p-5 md:p-7"
->
-  <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
-    <p class="font-mono-article text-[11px] font-medium uppercase tracking-[0.12em] text-fg">
-      Fig. 02 — Memory sample (MB)
-    </p>
-    <a
-      href={`${GITHUB_REPO}#speed-and-memory`}
-      class="font-mono-article text-[11px] uppercase tracking-[0.08em] text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-hover"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Method &amp; caveats ↗
-    </a>
-  </div>
-
-  <div class="mt-5 space-y-4">
+<figure class="m-0">
+  <dl class="border-b border-border">
     {
-      rows.map((row) => {
-        const pct = Math.max(2, (row.mb / maxMb) * 100);
-        return (
-          <div class="grid grid-cols-[110px_minmax(0,1fr)_74px] items-center gap-3 sm:grid-cols-[140px_minmax(0,1fr)_84px] sm:gap-5">
-            <div>
-              <p class:list={["font-display text-sm font-semibold", row.highlight ? "text-fg" : "text-fg-muted"]}>
-                {row.name}
-              </p>
-              <p class="font-mono-article text-[10px] uppercase tracking-[0.06em] text-fg-muted">
-                {row.note}
-              </p>
-            </div>
-            <div class="relative h-6 border border-border bg-surface-300">
-              <div
-                class:list={[
-                  "h-full",
-                  row.highlight ? "bg-accent" : "bg-fg/20",
-                ]}
-                style={`width: ${pct.toFixed(2)}%`}
+      rows.map((row) => (
+        <div class="grid gap-3 border-t border-border py-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8">
+          <dt class="flex items-baseline justify-between gap-2 sm:block">
+            <span class:list={["block font-semibold", row.highlight ? "text-accent" : "text-fg-muted"]} translate="no">
+              {row.name}
+            </span>
+            <span class:list={["display block text-3xl tabular-nums", row.highlight ? "text-accent" : "text-fg"]}>
+              {row.mb} <span class="text-base tracking-normal">MB</span>
+            </span>
+          </dt>
+          <dd class="flex flex-wrap content-center gap-[3px]" aria-hidden="true">
+            {Array.from({ length: Math.ceil(row.mb) }, (_, i) => (
+              <span
+                class:list={["h-[9px] w-[9px]", row.highlight ? "bg-signal" : "bg-fg/70"]}
+                style={i + 1 > row.mb ? `clip-path: inset(0 ${((i + 1 - row.mb) * 100).toFixed(0)}% 0 0)` : undefined}
               />
-            </div>
-            <p
-              class:list={[
-                "font-mono-article text-right text-sm font-medium",
-                row.highlight ? "text-accent" : "text-fg-muted",
-              ]}
-            >
-              {row.mb} MB
-            </p>
-          </div>
-        );
-      })
+            ))}
+          </dd>
+        </div>
+      ))
     }
-  </div>
+  </dl>
 
-  <figcaption class="font-body mt-5 border-t border-border pt-3 text-xs leading-relaxed text-fg-muted">
-    One short reply on one Mac before v0.5.0. Startup-only <code class="font-mono-article bg-surface-400 px-1 text-[0.92em]">nca doctor</code> peaked at 4.0 MB in v0.5.0.
+  <figcaption class="mt-4 max-w-[65ch] text-sm text-fg-muted">
+    One square is 1 MB. One short reply on one Mac, measured before v0.5.0. Startup-only <code class="font-mono text-[0.9em]">nca doctor</code> peaked at
+    4.0 MB in v0.5.0.{" "}
+    <a href={`${GITHUB_REPO}#speed-and-memory`} class="link text-accent" target="_blank" rel="noopener noreferrer">Method and caveats</a>
   </figcaption>
 </figure>

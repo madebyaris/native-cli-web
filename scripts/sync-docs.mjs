@@ -23,91 +23,115 @@ const RAW = `https://raw.githubusercontent.com/madebyaris/native-cli-ai/${REF}`;
 const BASE =
   process.env.NCA_DOCS_REF?.trim() || `${RAW}/docs/documentation`;
 
-/** @type {{ file: string; out?: string; title: string; description: string; order: number }[]} */
+/** @type {{ file: string; out?: string; title: string; seoTitle: string; heading: string; description: string; order: number }[]} */
 const DOCS = [
   {
     file: "index.md",
     out: "overview.md",
     title: "Overview",
+    seoTitle: "What is nca? A terminal AI coding agent in Rust",
+    heading: "nca, a terminal AI coding agent",
     description:
-      "Overview of nca, a Rust terminal AI coding agent in one binary: what it does, how to install it, and where each guide in the documentation lives.",
+      "nca is a free, open source AI coding agent for the terminal, built as one Rust binary. See what it does, how to install it, and which guide to read.",
     order: 0,
   },
   {
     file: "getting-started.md",
     title: "Getting Started",
+    seoTitle: "nca quick start: install, add a key, first run",
+    heading: "Get started with nca",
     description:
-      "Install nca on macOS, Linux, or Windows with one command or a GitHub release archive, then run first-time setup and add your provider API key.",
+      "Install nca on macOS, Linux, or Windows, set your model provider's API key, and run your first task. Start with one command or a release archive.",
     order: 1,
   },
   {
     file: "commands.md",
     title: "Commands",
+    seoTitle: "nca commands: run, spawn, attach, logs, and flags",
+    heading: "nca commands and flags",
     description:
-      "Complete nca command and flag reference for acp, run, spawn, sessions, attach, logs, skills, models, and doctor, after the binary is installed.",
+      "Every nca command and flag: run a one-shot task, spawn a background session, then check status, read logs, or attach. Includes models and doctor.",
     order: 2,
   },
   {
     file: "interactive-mode.md",
     title: "Interactive Mode",
+    seoTitle: "nca TUI: slash commands and keyboard shortcuts",
+    heading: "Slash commands and shortcuts in the nca TUI",
     description:
-      "The nca full-screen TUI and line REPL: slash commands, keyboard shortcuts, the command palette, live busy timers, and pasting an image into a prompt.",
+      "Use the nca full-screen terminal UI or line REPL: slash commands, keyboard shortcuts, the command palette, prompt history, and pasting images.",
     order: 3,
   },
   {
     file: "configuration.md",
     title: "Configuration",
+    seoTitle: "nca config.toml: settings, paths, and variables",
+    heading: "Configure nca",
     description:
-      "Where nca reads its settings: TOML config files, product-home paths, smart compaction, and the environment variables that change how each session runs.",
+      "Where nca reads settings: config.toml files, workspace overrides, data paths, context compaction, and the environment variables that change a run.",
     order: 4,
   },
   {
     file: "providers.md",
     title: "Providers",
+    seoTitle: "nca providers: OpenAI, Anthropic, or your own API",
+    heading: "Connect a model provider",
     description:
-      "Set up nca with a MiniMax, Anthropic, OpenAI, OpenRouter, or Alibaba DashScope API key, or a custom endpoint. Covers keys, model names, and base URLs.",
+      "Set up nca with MiniMax, Command Code, OpenAI, Anthropic, OpenRouter, Alibaba DashScope, or a custom endpoint. Keys, model names, and base URLs.",
     order: 5,
   },
   {
     file: "tools.md",
     title: "Tools",
+    seoTitle: "nca tools: files, search, shell, web, and MCP",
+    heading: "Tools nca can use",
     description:
-      "What nca can call during each coding task: file reads and edits, structured search, the shell, the web, questions, subagents, and MCP servers.",
+      "The tools nca can call as it works: read and edit files, search code, run shell commands, browse the web, ask you, start subagents, and use MCP.",
     order: 6,
   },
   {
     file: "sessions.md",
     title: "Sessions",
+    seoTitle: "nca sessions: spawn, attach, and resume a job",
+    heading: "Background sessions in nca",
     description:
-      "Spawn, resume, attach, and inspect an nca session. Each one keeps a JSON snapshot and a JSONL log under the product home. You can leave it running.",
+      "Run a coding job in the background with nca spawn. Check its status, read its logs, attach to it, or resume it later. Every session is saved to disk.",
     order: 7,
   },
   {
     file: "permissions.md",
     title: "Permissions",
+    seoTitle: "nca permissions: what runs without asking",
+    heading: "When nca asks for permission",
     description:
-      "When nca runs a command without asking, and when it still stops for a delete, sudo, git push, a global install, screen capture, or an MCP tool.",
+      "nca runs ordinary commands without asking. It stops and waits for you before a delete, sudo, git push, global install, screen capture, or MCP tool.",
     order: 8,
   },
   {
     file: "skills.md",
     title: "Skills",
+    seoTitle: "nca skills: install and write SKILL.md files",
+    heading: "Add skills to nca",
     description:
-      "Find, install, and write nca skills as SKILL.md files, from AGENTS.md, a workspace folder, your user skill folder, and the built-in skills shipped with nca.",
+      "Find, install, and write nca skills as SKILL.md files. nca loads them from AGENTS.md, your workspace, your user folder, and its built-in set.",
     order: 9,
   },
   {
     file: "advanced.md",
     title: "Advanced",
+    seoTitle: "nca headless: subagents, worktrees, and NDJSON",
+    heading: "Run nca headless",
     description:
-      "Run nca headless: sub-agents, git worktrees, MCP servers, hooks, JSON and NDJSON output, and the Unix socket protocol for scripts and CI jobs.",
+      "Script nca for CI and orchestration with JSON and NDJSON output, subagents in git worktrees, MCP servers, hooks, and the Unix socket protocol.",
     order: 10,
   },
   {
     file: "acp.md",
     title: "Desktop Clients",
+    seoTitle: "nca acp: use nca in Agent Client Protocol apps",
+    heading: "Use nca in desktop apps with ACP",
     description:
-      "Add nca to T3 Code, Termul, Zed, or any other Agent Client Protocol client. The desktop entry is the command nca with the single argument acp.",
+      "Run nca acp to use nca inside T3 Code, Troupe, Zed, or any Agent Client Protocol app, with streamed replies, tool approvals, and a model picker.",
     order: 11,
   },
 ];
@@ -198,6 +222,34 @@ function syncOverviewVersion(file, md, version) {
   return md.replace(/\*\*Current release:\s*v[0-9.]+\*\*/i, `**Current release: v${version}**`);
 }
 
+/**
+ * Termul is now Troupe (https://usetroupe.dev). Upstream docs still use the old name.
+ * @param {string} md
+ */
+function renameTroupe(md) {
+  return md
+    .replace(
+      /- \*\*Termul\*\* [^\n]*/,
+      '- **[Troupe](https://usetroupe.dev/)** (formerly Termul): Settings → Agents → Add custom agent, then paste `{"name": "nca", "command": "nca", "args": ["acp"]}`.',
+    )
+    .replace(/\bTermul\b(?!\))/g, "Troupe");
+}
+
+/**
+ * The overview is a landing page from search, so it opens with a plain answer.
+ * @param {string} file
+ * @param {string} md
+ */
+function plainOverview(file, md) {
+  if (file !== "index.md") return md;
+  return md
+    .replace(
+      /^A native-first, Rust-powered AI coding assistant[^\n]*$/m,
+      "nca is a free, open source AI coding agent that runs in your terminal. It is one Rust binary for macOS, Linux, and Windows. To try it, [install nca](/get-started/) and set your model provider's API key.",
+    )
+    .replace("MiniMax, Anthropic, OpenAI, OpenRouter, Alibaba DashScope, and custom endpoints", "MiniMax, Command Code, Anthropic, OpenAI, OpenRouter, Alibaba DashScope, and custom endpoints");
+}
+
 /** @param {string} md */
 function rewriteLinks(md) {
   return md.replace(/\]\(\.\/([^)]+\.md)(#[^)]*)?\)/g, (_, path, hash) => {
@@ -283,9 +335,13 @@ async function syncDocs(version) {
     body = notePickerSearch(d.file, body);
     body = mentionAlibaba(d.file, body);
     body = syncOverviewVersion(d.file, body, version);
+    body = plainOverview(d.file, body);
+    body = renameTroupe(body);
+    body = body.replace(/^# .*$/m, `# ${d.heading}`);
     const outFile = d.out ?? d.file;
     const fm = `---
 title: "${escapeYaml(d.title)}"
+seoTitle: "${escapeYaml(d.seoTitle)}"
 description: "${escapeYaml(d.description)}"
 sidebarOrder: ${d.order}
 ---

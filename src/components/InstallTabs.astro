@@ -1,61 +1,56 @@
 ---
-import { GITHUB_REPO, NCA_VERSION } from "../consts";
+import { GITHUB_REPO, NCA_VERSION, SITE_URL } from "../consts";
 
 const tabs = [
   {
     id: "unix",
     label: "macOS / Linux",
-    command: "curl -fsSL https://nca-cli.com/install | bash",
-    note: "Installs latest release binary to /usr/local/bin",
+    prefix: "$ ",
+    command: `curl -fsSL ${SITE_URL}/install | bash`,
+    note: "Installs the latest release to /usr/local/bin.",
   },
   {
     id: "windows",
     label: "Windows",
+    prefix: "PS> ",
     command: `Invoke-WebRequest -Uri "${GITHUB_REPO}/releases/download/v${NCA_VERSION}/nca-x86_64-pc-windows-msvc.zip" -OutFile nca.zip`,
-    note: "Unzip and place nca.exe on your PATH",
+    note: "Unzip and put nca.exe on your PATH.",
   },
   {
-    id: "cargo",
+    id: "agent",
+    label: "Ask your agent",
+    prefix: "> ",
+    command: `Install nca for me. Follow the install steps in ${SITE_URL}/llms.txt`,
+    note: "Paste this into the coding agent you already use.",
+  },
+  {
+    id: "source",
     label: "Source",
-    command: "git clone https://github.com/madebyaris/native-cli-ai.git && cd native-cli-ai && cargo build --release",
-    note: "Requires Rust edition 2024 toolchain",
+    prefix: "$ ",
+    command: `git clone ${GITHUB_REPO}.git && cd native-cli-ai && cargo build --release`,
+    note: "Needs a Rust edition 2024 toolchain.",
   },
 ];
 ---
 
-<div class="border border-fg bg-page-elevated" data-install-tabs>
-  <div class="flex items-stretch justify-between border-b border-border bg-surface-300">
-    <div class="flex min-w-0 flex-wrap" role="tablist" aria-label="Install method">
-      {
-        tabs.map((tab, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`install-tab-${tab.id}`}
-            aria-selected={i === 0 ? "true" : "false"}
-            aria-controls={`install-panel-${tab.id}`}
-            data-install-tab={tab.id}
-            data-copy={tab.command}
-            class:list={[
-              "font-mono-article min-h-11 border-r border-border px-3 py-2 text-[10.5px] font-medium uppercase tracking-[0.08em] transition-[color,background-color] duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:px-3.5 md:min-h-10",
-              i === 0
-                ? "bg-terminal-bg text-terminal-fg"
-                : "text-fg-muted hover:bg-surface-400 hover:text-fg",
-            ]}
-          >
-            {tab.label}
-          </button>
-        ))
-      }
-    </div>
-    <button
-      type="button"
-      class="copy-tab-btn font-mono-article min-h-11 shrink-0 border-l border-border bg-page-elevated px-3.5 py-2 text-[10.5px] font-medium uppercase tracking-[0.08em] text-fg transition-[color,background-color,transform] duration-150 ease-out hover:bg-accent hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent md:min-h-10"
-      data-active-copy={tabs[0].command}
-      aria-label="Copy install command"
-    >
-      Copy
-    </button>
+<div class="on-ink frame frame-ink bg-ink-surface text-left" data-install-tabs>
+  <div class="flex overflow-x-auto border-b border-ink-line" role="tablist" aria-label="Install method">
+    {
+      tabs.map((tab, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`install-tab-${tab.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          aria-controls={`install-panel-${tab.id}`}
+          tabindex={i === 0 ? 0 : -1}
+          data-install-tab={tab.id}
+          class="min-h-11 shrink-0 border-b-2 border-transparent px-2.5 text-xs font-semibold sm:text-[13px] whitespace-nowrap text-paper-muted transition-colors duration-150 hover:text-paper focus-visible:-outline-offset-2 aria-selected:border-signal aria-selected:text-paper sm:px-4"
+        >
+          {tab.label}
+        </button>
+      ))
+    }
   </div>
 
   {
@@ -65,64 +60,78 @@ const tabs = [
         role="tabpanel"
         aria-labelledby={`install-tab-${tab.id}`}
         data-install-panel={tab.id}
+        data-copy={tab.command}
         hidden={i !== 0}
-        class="bg-terminal-bg px-3.5 py-3"
+        class="px-4 pt-3 pb-1"
       >
-        <code class="font-mono-article block overflow-x-auto break-words text-[12px] leading-relaxed text-terminal-fg sm:text-[12px] sm:whitespace-nowrap" translate="no">
-          <span class="text-terminal-accent">$ </span>{tab.command}
+        <code class="block min-h-12 font-mono text-[13px] leading-6 break-words text-paper" translate="no">
+          <span class="select-none text-signal">{tab.prefix}</span>
+          {tab.command}
         </code>
-        <p class="font-mono-article mt-2 text-[10px] text-terminal-muted">{tab.note}</p>
+        <p class="mt-1 text-xs text-paper-muted">{tab.note}</p>
       </div>
     ))
   }
+
+  <div class="flex justify-end p-3 pt-2">
+    <button type="button" class="btn btn-accent min-w-36" data-install-copy>Copy command</button>
+  </div>
   <span class="sr-only" data-copy-status aria-live="polite"></span>
 </div>
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-install-tabs]").forEach((root) => {
-    if (root.dataset.wired === "1") return;
-    root.dataset.wired = "1";
-
-    const tabBtns = root.querySelectorAll<HTMLButtonElement>("[data-install-tab]");
-    const panels = root.querySelectorAll<HTMLElement>("[data-install-panel]");
-    const copyBtn = root.querySelector<HTMLButtonElement>(".copy-tab-btn");
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-install-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-install-panel]")];
+    const copy = root.querySelector<HTMLButtonElement>("[data-install-copy]");
     const status = root.querySelector("[data-copy-status]");
+    let reset = 0;
 
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.installTab;
-        const cmd = btn.dataset.copy ?? "";
-        if (copyBtn) copyBtn.dataset.activeCopy = cmd;
-        tabBtns.forEach((b) => {
-          const active = b === btn;
-          b.setAttribute("aria-selected", String(active));
-          b.classList.toggle("bg-terminal-bg", active);
-          b.classList.toggle("text-terminal-fg", active);
-          b.classList.toggle("text-fg-muted", !active);
-          b.classList.toggle("hover:bg-surface-400", !active);
-          b.classList.toggle("hover:text-fg", !active);
-        });
-        panels.forEach((p) => {
-          p.hidden = p.dataset.installPanel !== target;
-        });
+    function resetCopy() {
+      window.clearTimeout(reset);
+      if (copy) copy.textContent = "Copy command";
+      if (status) status.textContent = "";
+    }
+
+    function select(id: string) {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.installTab === id;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.installPanel !== id;
+      });
+      resetCopy();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab.dataset.installTab ?? "unix"));
+      tab.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length]!;
+        select(next.dataset.installTab ?? "unix");
+        next.focus();
       });
     });
 
-    copyBtn?.addEventListener("click", async () => {
-      const text = copyBtn.dataset.activeCopy ?? "";
+    // A curl pipe does not work in PowerShell, so Windows visitors start on their own tab.
+    if (/windows/i.test(navigator.userAgent)) select("windows");
+
+    copy?.addEventListener("click", async () => {
+      const panel = panels.find((p) => !p.hidden);
       try {
-        await navigator.clipboard.writeText(text);
-        copyBtn.textContent = "Copied";
-        copyBtn.classList.add("bg-success", "text-white");
-        if (status) status.textContent = "Install command copied to clipboard.";
-        window.setTimeout(() => {
-          copyBtn.textContent = "Copy";
-          copyBtn.classList.remove("bg-success", "text-white");
-          if (status) status.textContent = "";
-        }, 1800);
+        await navigator.clipboard.writeText(panel?.dataset.copy ?? "");
       } catch {
         if (status) status.textContent = "Could not copy. Select the command manually.";
+        return;
       }
+      resetCopy();
+      copy.textContent = "Copied ✓";
+      if (status) status.textContent = "Command copied to clipboard.";
+      reset = window.setTimeout(resetCopy, 1800);
     });
   });
 </script>

@@ -1,10 +1,11 @@
 ---
 title: "Getting Started"
-description: "Install nca on macOS, Linux, or Windows with one command or a GitHub release archive, then run first-time setup and add your provider API key."
+seoTitle: "nca quick start: install, add a key, first run"
+description: "Install nca on macOS, Linux, or Windows, set your model provider's API key, and run your first task. Start with one command or a release archive."
 sidebarOrder: 1
 ---
 
-# Getting Started
+# Get started with nca
 
 ## Prerequisites
 

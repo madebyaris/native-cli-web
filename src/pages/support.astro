@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import PixelIcon from "../components/PixelIcon.astro";
+import PageHeader from "../components/PageHeader.astro";
 import { GITHUB_REPO, SITE_URL, SPONSOR_GITHUB, SPONSOR_PAYPAL } from "../consts";
 
 const breadcrumbs = {
@@ -14,28 +14,6 @@ const breadcrumbs = {
   ],
 };
 
-const promptIcon = ["#........", ".#.......", "..#......", ".#.......", "#...####."];
-const codeIcon = [
-  "...#..#...",
-  "..#....#..",
-  ".#......#.",
-  "#........#",
-  ".#......#.",
-  "..#....#..",
-  "...#..#...",
-];
-const hourglassIcon = [
-  "#######",
-  ".#####.",
-  "..###..",
-  "...#...",
-  "...#...",
-  "..###..",
-  ".#####.",
-  "#######",
-];
-const searchIcon = [".###...", "#...#..", "#...#..", "#...#..", ".###...", ".....#.", "......#"];
-
 const backers = [
   {
     name: "Keenable",
@@ -43,7 +21,6 @@ const backers = [
     also: "",
     status: "Current",
     body: "Free web search for nca. It is the default backend for web_search, with no API key.",
-    icon: searchIcon,
   },
   {
     name: "Cursor",
@@ -51,7 +28,6 @@ const backers = [
     also: "SpaceXAI",
     status: "Current",
     body: "Model tokens through the ambassador program.",
-    icon: promptIcon,
   },
   {
     name: "Kenari",
@@ -59,7 +35,6 @@ const backers = [
     also: "",
     status: "Current",
     body: "OSS model tokens for this project.",
-    icon: codeIcon,
   },
   {
     name: "MiniMax",
@@ -67,12 +42,8 @@ const backers = [
     also: "",
     status: "Ended",
     body: "Ambassador support while that term lasted.",
-    icon: hourglassIcon,
   },
 ];
-
-const heartIcon = ["##.##.", "######", "######", ".####.", "..##..", "...#.."];
-const sendIcon = ["#.....", "##....", "###...", "###...", "##....", "#....."];
 
 const ways = [
   {
@@ -82,7 +53,6 @@ const ways = [
     label: "Sponsor on GitHub",
     body: "Recurring monthly support. Helps keep work on nca and the surrounding tools sustainable.",
     note: "Recurring or one-time · Public sponsor badge",
-    icon: heartIcon,
   },
   {
     title: "PayPal",
@@ -91,7 +61,6 @@ const ways = [
     label: "Send via PayPal",
     body: "Prefer a one-off contribution? PayPal works in most regions without needing a subscription.",
     note: "One-time · paypal.me/airs",
-    icon: sendIcon,
   },
 ];
 
@@ -115,50 +84,28 @@ const otherWays = [
 ---
 
 <BaseLayout
-  title="Support nca development | Native CLI AI"
-  description="Keenable provides free web search. Cursor, SpaceXAI, and Kenari send model tokens. Sponsor nca on GitHub or PayPal."
+  title="Sponsor nca, the open source terminal coding agent"
+  description="Sponsor nca on GitHub or PayPal. One developer in Indonesia maintains it. Keenable provides web search, and Cursor, SpaceXAI, and Kenari send tokens."
   jsonLdExtra={[breadcrumbs]}
 >
   <SiteHeader active="support" />
 
   <main id="main-content" class="flex-1">
-    <section class="blueprint-grid border-b border-fg">
-      <div class="mx-auto max-w-4xl px-4 py-14 md:px-6 md:py-20">
-        <div class="mb-6 inline-flex h-14 w-14 items-center justify-center border border-fg bg-terminal-bg p-1">
-          <img
-            src="/images/nca-robot.png"
-            alt="nca robot"
-            width="512"
-            height="512"
-            class="h-full w-full [image-rendering:pixelated]"
-            decoding="async"
-          />
-        </div>
-        <p class="font-mono-article text-[11px] uppercase tracking-[0.16em] text-fg-muted">
-          Indie · Open source · No VC
-        </p>
-        <h1 class="font-display mt-3 text-4xl font-semibold tracking-[-0.04em] text-fg text-balance md:text-5xl">
-          Help keep <span class="text-accent" translate="no">nca</span> alive.
-        </h1>
-        <p class="font-body mt-4 max-w-2xl text-lg leading-relaxed text-fg-muted">
-          nca is built and maintained by one indie developer in Indonesia. Sponsorship pays for the time it takes to ship
-          releases, write docs, fix bugs, and keep the project free for everyone.
-        </p>
-      </div>
-    </section>
+    <PageHeader>
+      <h1 class="display text-4xl md:text-6xl">Help keep <span class="text-accent" translate="no">nca</span> free</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-fg-muted text-pretty">
+        One independent developer in Indonesia builds nca. Your sponsorship pays for the time to ship releases, write docs, and fix bugs.
+      </p>
+    </PageHeader>
 
     <div class="mx-auto max-w-4xl space-y-16 px-4 py-14 md:px-6 md:py-20">
       <section>
-        <h2 class="font-mono-article text-[11px] font-medium uppercase tracking-[0.14em] text-fg">01 / Who backs nca</h2>
-        <ul class="mt-5 divide-y divide-border border border-fg bg-page-elevated">
+        <h2 class="display text-2xl">Who backs nca</h2>
+        <ul class="mt-6 divide-y divide-border-strong border-y border-border-strong">
           {
             backers.map((b) => (
-              <li class="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+              <li class="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
                 <div class="flex min-w-0 gap-4">
-                  <PixelIcon
-                    rows={b.icon}
-                    class={`mt-1 h-6 w-6 shrink-0 ${b.status === "Current" ? "text-accent" : "text-fg-muted/45"}`}
-                  />
                   <div>
                     <p class="font-display text-lg font-semibold text-fg">
                       <a
@@ -176,10 +123,10 @@ const otherWays = [
                 </div>
                 <p
                   class:list={[
-                    "font-mono-article shrink-0 border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em]",
+                    "shrink-0 px-2.5 py-0.5 text-xs font-bold",
                     b.status === "Current"
-                      ? "border-accent/40 bg-accent-soft text-accent"
-                      : "border-border bg-surface-300 text-fg-muted",
+                      ? "bg-accent-soft text-accent"
+                      : "bg-surface-300 text-fg-muted",
                   ]}
                 >
                   {b.status}
@@ -191,29 +138,23 @@ const otherWays = [
       </section>
 
       <section>
-        <h2 class="font-mono-article text-[11px] font-medium uppercase tracking-[0.14em] text-fg">02 / Sponsor directly</h2>
-        <div class="mt-5 grid gap-px border border-fg bg-border md:grid-cols-2">
+        <h2 class="display text-2xl">Sponsor directly</h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
           {
             ways.map((w) => (
-              <article class="flex flex-col bg-page-elevated p-6 md:p-7">
+              <article class="frame flex flex-col bg-page-elevated p-6 md:p-7">
                 <div class="flex items-center gap-3">
-                  <PixelIcon rows={w.icon} class={`h-6 w-6 shrink-0 ${w.accent ? "text-accent" : "text-fg-muted"}`} />
                   <h3 class="font-display text-xl font-semibold text-fg">{w.title}</h3>
                 </div>
                 <p class="font-body mt-3 flex-1 text-sm leading-relaxed text-fg-muted">{w.body}</p>
-                <p class="font-mono-article mt-4 text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{w.note}</p>
+                <p class="mt-4 text-xs text-fg-muted">{w.note}</p>
                 <a
                   href={w.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class:list={[
-                    "font-mono-article mt-5 inline-flex items-center justify-center border px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                    w.accent
-                      ? "border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover"
-                      : "border-fg bg-page text-fg hover:border-accent hover:text-accent",
-                  ]}
+                  class:list={["btn mt-5", w.accent ? "btn-accent" : "btn-ink"]}
                 >
-                  {w.label} →
+                  {w.label}
                 </a>
               </article>
             ))
@@ -222,9 +163,7 @@ const otherWays = [
       </section>
 
       <section>
-        <h2 class="font-mono-article border-b border-border pb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-fg">
-          03 / Where the money goes
-        </h2>
+        <h2 class="display text-2xl">Where the money goes</h2>
         <ul class="mt-5 space-y-3 text-fg-muted">
           <li class="font-body flex gap-3">
             <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true"></span>
@@ -242,17 +181,17 @@ const otherWays = [
       </section>
 
       <section>
-        <h2 class="font-mono-article text-[11px] font-medium uppercase tracking-[0.14em] text-fg">04 / No budget? Still helpful</h2>
-        <div class="mt-5 grid gap-px border border-fg bg-border md:grid-cols-3">
+        <h2 class="display text-2xl">No budget? Still helpful</h2>
+        <div class="mt-6 grid gap-8 md:grid-cols-3">
           {
             otherWays.map((o) => (
               <a
                 href={o.href}
                 target={o.href.startsWith("http") ? "_blank" : undefined}
                 rel={o.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                class="block bg-page-elevated p-5 transition-colors hover:bg-surface-300"
+                class="block border-t border-border-strong pt-4 transition-colors hover:text-accent"
               >
-                <p class="font-display text-sm font-semibold text-fg">{o.title} →</p>
+                <p class="font-display text-sm font-semibold text-fg">{o.title}</p>
                 <p class="font-body mt-2 text-sm text-fg-muted">{o.body}</p>
               </a>
             ))
@@ -260,10 +199,10 @@ const otherWays = [
         </div>
       </section>
 
-      <section class="border border-fg bg-surface-300 p-6 md:p-7">
+      <section class="frame bg-page-elevated p-6 md:p-7">
         <p class="font-display text-xl font-semibold text-fg">Companies using nca?</p>
         <p class="font-body mt-2.5 text-sm leading-relaxed text-fg-muted">
-          If your team relies on nca in day-to-day work, a recurring sponsorship helps the project stay maintained at the pace you need. Reach out via
+          If your team relies on nca in day-to-day work, a recurring sponsorship helps the project stay maintained at the pace you need. Reach out via{" "}
           <a
             href={`${GITHUB_REPO}/issues`}
             target="_blank"
@@ -272,15 +211,6 @@ const otherWays = [
           >GitHub issues</a> to discuss custom support.
         </p>
       </section>
-
-      <p class="text-center">
-        <a
-          href="/"
-          class="font-mono-article text-[11px] uppercase tracking-[0.1em] text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-hover"
-        >
-          Back to home
-        </a>
-      </p>
     </div>
   </main>
 

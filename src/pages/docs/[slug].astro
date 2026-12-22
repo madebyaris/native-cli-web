@@ -23,7 +23,7 @@ const idx = sorted.findIndex((e) => e.id === entry.id);
 const prev = idx > 0 ? sorted[idx - 1] : null;
 const next = idx >= 0 && idx < sorted.length - 1 ? sorted[idx + 1] : null;
 
-const pageTitle = `${entry.data.title} | nca AI coding CLI docs`;
+const pageTitle = entry.data.seoTitle ?? `${entry.data.title} | nca docs`;
 const pageDesc =
   entry.data.description ??
   `${entry.data.title} documentation for nca, the Rust-native terminal AI coding agent.`;
@@ -95,7 +95,7 @@ const jsonLdExtra = [
     {
       prev ? (
         <a href={`/docs/${prev.id}/`} class="text-sm text-fg-muted hover:text-accent">
-          <span class="font-mono-article block text-[10.5px] font-medium uppercase tracking-[0.14em]">← Previous</span>
+          <span class="block text-[13px] font-bold">Previous</span>
           <span class="font-display mt-1 block font-semibold">{prev.data.title}</span>
         </a>
       ) : (
@@ -105,7 +105,7 @@ const jsonLdExtra = [
     {
       next ? (
         <a href={`/docs/${next.id}/`} class="text-sm text-fg hover:text-accent sm:text-right">
-          <span class="font-mono-article block text-[10.5px] font-medium uppercase tracking-[0.14em] text-accent">Next →</span>
+          <span class="block text-[13px] font-bold text-accent">Next</span>
           <span class="font-display mt-1 block font-semibold">{next.data.title}</span>
         </a>
       ) : (

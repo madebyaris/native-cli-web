@@ -1,10 +1,11 @@
 ---
 title: "Providers"
-description: "Set up nca with a MiniMax, Anthropic, OpenAI, OpenRouter, or Alibaba DashScope API key, or a custom endpoint. Covers keys, model names, and base URLs."
+seoTitle: "nca providers: OpenAI, Anthropic, or your own API"
+description: "Set up nca with MiniMax, Command Code, OpenAI, Anthropic, OpenRouter, Alibaba DashScope, or a custom endpoint. Keys, model names, and base URLs."
 sidebarOrder: 5
 ---
 
-# Providers
+# Connect a model provider
 
 nca supports seven LLM provider backends. You can switch between them at any time via config, environment variables, or the interactive `/connect` and `/provider` commands.
 

@@ -1,14 +1,15 @@
 ---
 title: "Agent UIs"
-description: "Copy-paste agent config for T3 Code, Termul, and Zed that runs nca acp, plus the full-screen TUI in a terminal pane and a headless JSON session."
+seoTitle: "Add nca to T3 Code, Troupe, or Zed: copy the config"
+description: "Copy-paste settings that add nca to T3 Code, Troupe, and Zed through nca acp, plus how to run the full terminal UI and headless jobs from them."
 sidebarOrder: 12
 ---
 
-# Agent UIs
+# Add nca to T3 Code, Troupe, or Zed
 
-Desktop clients start nca with `nca acp`. That speaks the Agent Client Protocol on stdin and stdout. The same binary still opens the TUI, and it still runs headless jobs.
+To use nca inside a desktop app, add a custom agent with the command `nca` and the argument `acp`. Each app below has a block that you can copy and paste.
 
-Each client section below has a block that you can copy and paste. Protocol details are in [Desktop Clients](/docs/acp).
+Protocol details are in [Desktop Clients](/docs/acp).
 
 ## Before you start
 
@@ -72,32 +73,35 @@ The full command line is:
 nca acp
 ```
 
-## Termul
+## Troupe
 
-For ACP chat, add this agent config:
+[Troupe](https://usetroupe.dev/) is the new name of Termul. It runs any agent that speaks the Agent Client Protocol.
 
-```text
-AgentConfig { command: "nca", args: ["acp"] }
+1. Open Settings with `Ctrl+,`, or `Cmd+,` on macOS.
+2. Click **Agents**, then **Add custom agent**.
+3. Paste this into **Agent config JSON**.
+4. Click **Save Agent**, check the command that Troupe shows, then click **Confirm**.
+
+```json
+{
+  "name": "nca",
+  "command": "nca",
+  "args": ["acp"]
+}
 ```
 
-To open the full-screen TUI in a pane instead, add a custom CLI agent:
+To pass your key from the environment, add an `env` block. Troupe accepts a reference such as `$MINIMAX_API_KEY` and refuses to save a pasted key.
 
-| Field | Value |
-| --- | --- |
-| Name | `nca` |
-| Command | `nca` |
-| Base arguments | empty |
-| Prompt mode | `none` |
-
-Prompt mode `none` starts `nca` with no extra arguments, so the TUI stays open. You type in that pane.
-
-Do not point the prompt flag at `--prompt` by itself. `nca --prompt "..."` runs one turn and exits, so the pane closes when the turn ends.
-
-To start from a seed prompt and stay in the session, set the base arguments to `--run` and the prompt flag to `--prompt`. Termul then runs:
-
-```bash
-nca --run --prompt "inspect the repo and draft a plan"
+```json
+{
+  "name": "nca",
+  "command": "nca",
+  "args": ["acp"],
+  "env": { "MINIMAX_API_KEY": "$MINIMAX_API_KEY" }
+}
 ```
+
+For the full terminal UI, run `nca` in a Troupe terminal.
 
 ## Zed
 

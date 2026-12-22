@@ -53,12 +53,12 @@ const linkClass = (active: boolean) => [
   <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8 md:flex-row md:gap-10 md:px-6 md:py-12">
     <aside class="hidden md:block md:w-56 md:shrink-0">
       <nav class="md:sticky md:top-24" aria-label="Documentation sections">
-        <p class="font-mono-article text-[11px] font-medium uppercase tracking-[0.14em] text-fg">Documentation</p>
+        <p class="text-[13px] font-bold text-fg">Documentation</p>
         <a href="/docs/" class:list={["mt-4", ...linkClass(!currentId)]}>All docs</a>
         {
           groups.map((group) => (
             <div class="mt-6">
-              <p class="font-mono-article px-2.5 text-[10.5px] font-medium uppercase tracking-[0.12em] text-fg-muted">{group.label}</p>
+              <p class="px-2.5 text-[13px] font-bold text-fg-muted">{group.label}</p>
               <div class="mt-1.5 border-l border-border">
                 {group.items.map((entry) => (
                   <a href={`/docs/${entry.id}/`} class:list={linkClass(currentId === entry.id)}>
@@ -75,10 +75,10 @@ const linkClass = (active: boolean) => [
     <div class="min-w-0 flex-1 xl:grid xl:grid-cols-[minmax(0,1fr)_12rem] xl:items-start xl:gap-10">
       <main id="main-content" class="min-w-0 pb-12">
         <label class="font-ui mb-6 block text-sm md:hidden">
-          <span class="font-mono-article mb-2 block text-[11px] font-medium uppercase tracking-[0.14em] text-fg-muted">Documentation</span>
+          <span class="mb-2 block text-[13px] font-bold text-fg-muted">Documentation</span>
           <select
             id="docs-jump"
-            class="w-full border border-fg bg-page-elevated px-3 py-2.5 text-fg"
+            class="w-full border border-border-strong bg-page-elevated px-3 py-2.5 text-fg"
           >
             <option value="/docs/" selected={!currentId}>All docs</option>
             {
@@ -98,7 +98,7 @@ const linkClass = (active: boolean) => [
         {
           sections.length > 0 && (
             <nav class="mb-8 border border-border bg-page-elevated px-4 py-3 xl:hidden" aria-label="On this page">
-              <p class="font-mono-article text-[10.5px] font-medium uppercase tracking-[0.14em] text-fg-muted">On this page</p>
+              <p class="text-[13px] font-bold text-fg-muted">On this page</p>
               <ul class="mt-2 space-y-1">
                 {sections.map((heading) => (
                   <li>
@@ -123,7 +123,7 @@ const linkClass = (active: boolean) => [
           <aside class="sticky top-24 hidden space-y-6 xl:block">
             {sections.length > 0 && (
               <nav aria-label="On this page">
-                <p class="font-mono-article text-[10.5px] font-medium uppercase tracking-[0.14em] text-fg">On this page</p>
+                <p class="text-[13px] font-bold text-fg">On this page</p>
                 <ul class="mt-3 space-y-2 border-l border-border">
                   {sections.map((heading) => (
                     <li>
@@ -140,12 +140,12 @@ const linkClass = (active: boolean) => [
             )}
             {markdownUrl && (
               <div class="border-t border-border pt-4">
-                <p class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">For agents</p>
+                <p class="text-xs text-fg-muted">For agents</p>
                 <a
                   href={markdownUrl}
                   class="font-mono-article mt-2 inline-block border border-border-strong bg-page-elevated px-2.5 py-1 text-[10.5px] text-fg hover:border-accent hover:text-accent"
                 >
-                  View Markdown .md
+                  View as Markdown
                 </a>
               </div>
             )}

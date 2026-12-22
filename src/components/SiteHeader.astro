@@ -8,88 +8,59 @@ interface Props {
 const { active } = Astro.props;
 
 const nav = [
-  { href: "/#workflows", label: "Workflows", idx: "01", key: undefined },
-  { href: "/docs/", label: "Docs", idx: "02", key: "docs" as const },
-  { href: "/compare/claude-code/", label: "Compare", idx: "03", key: "compare" as const },
-  { href: "/support/", label: "Support", idx: "04", key: "support" as const },
+  { href: "/#background", label: "How it works", key: undefined },
+  { href: "/docs/", label: "Docs", key: "docs" as const },
+  { href: "/compare/claude-code/", label: "Compare", key: "compare" as const },
+  { href: "/support/", label: "Support", key: "support" as const },
 ];
-
-const linkClass = (key: typeof active | undefined) =>
-  key && active === key
-    ? "text-fg bg-accent-soft/80 border-b-2 border-accent font-medium"
-    : "text-fg-muted hover:text-fg hover:bg-surface-300/70 border-b-2 border-transparent transition-colors duration-150";
 ---
 
 <header class="site-header sticky top-0 z-[var(--z-header)]">
-  <div class="site-header-bar relative border-b border-fg bg-page/95 backdrop-blur-md">
-    <div class="mx-auto flex h-14 max-w-6xl items-stretch justify-between px-4 md:px-6">
-      {/* Brand cell */}
-      <div class="flex items-center gap-3 md:border-r md:border-border md:pr-5">
-        <a href="/" class="font-display flex items-center gap-2.5 text-base font-semibold tracking-tight text-fg" translate="no">
-          <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-fg bg-terminal-bg p-0.5 transition-transform duration-150 hover:-translate-y-px">
-            <img
-              src="/images/nca-robot.png"
-              alt="nca"
-              width="512"
-              height="512"
-              class="h-full w-full [image-rendering:pixelated]"
-              decoding="async"
-            />
-          </span>
-          <span aria-hidden="true" class="text-[1.1rem] font-semibold tracking-[-0.035em]">nca</span>
+  <div class="site-header-bar relative border-b border-border bg-page">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
+      <div class="flex items-center gap-3">
+        <a href="/" class="relative flex min-h-11 items-center gap-2.5" translate="no">
+          <img src="/favicon.svg" alt="nca" width="64" height="64" class="h-8 w-8" />
+          <span aria-hidden="true" class="text-xl font-extrabold tracking-[-0.04em]">nca</span>
         </a>
         <a
           href={`${GITHUB_REPO}/releases/tag/v${NCA_VERSION}`}
-          class="font-mono-article hidden items-center gap-1.5 border border-border-strong bg-page-elevated px-2 py-0.5 text-[10.5px] font-medium text-fg-muted transition-colors hover:border-accent hover:text-fg sm:inline-flex"
+          class="hidden min-h-10 items-center font-mono text-xs text-fg-muted transition-colors hover:text-fg sm:inline-flex"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span class="session-dot !h-1.5 !w-1.5" aria-hidden="true"></span>
-          <span>v{NCA_VERSION}</span>
+          v{NCA_VERSION}
         </a>
       </div>
 
-      {/* Primary indexed nav */}
-      <nav class="font-mono-article hidden items-stretch text-[11px] uppercase tracking-[0.09em] md:flex" aria-label="Primary">
+      <nav class="hidden items-center gap-1 text-sm font-medium md:flex" aria-label="Primary">
         {
           nav.map((item) => (
             <a
               href={item.href}
-              class:list={[
-                linkClass(item.key),
-                "flex items-center gap-1.5 border-r border-border px-4 first:border-l lg:px-5",
-              ]}
+              aria-current={item.key && active === item.key ? "page" : undefined}
+              class="flex min-h-10 items-center px-3 text-fg-muted transition-colors duration-150 hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
-              <span class="text-[9.5px] text-accent/80">{item.idx}</span>
-              <span>{item.label}</span>
+              {item.label}
             </a>
           ))
         }
         <a
           href={GITHUB_REPO}
-          class="flex items-center gap-1.5 border-b-2 border-transparent px-4 text-fg-muted transition-colors duration-150 hover:bg-surface-300/70 hover:text-fg lg:px-5"
+          class="flex min-h-10 items-center px-3 text-fg-muted transition-colors duration-150 hover:text-fg"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>GitHub</span>
-          <span class="text-[10px] text-fg-muted/70">↗</span>
+          GitHub
         </a>
       </nav>
 
-      {/* Action cell */}
-      <div class="flex items-center gap-2 md:border-l md:border-border md:pl-5">
-        <a
-          href="/get-started/"
-          class="font-mono-article hidden h-9 items-center gap-2 border border-fg bg-accent px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out hover:-translate-x-px hover:-translate-y-px hover:bg-accent-hover hover:shadow-[2px_2px_0_0_var(--color-fg)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:inline-flex"
-        >
-          <span>Install</span>
-          <span aria-hidden="true">→</span>
-        </a>
-
+      <div class="flex items-center gap-2">
+        <a href="/get-started/" class="btn btn-ink !hidden !min-h-10 md:!inline-flex">Install</a>
         <button
           type="button"
           id="mobile-nav-toggle"
-          class="mobile-nav-toggle font-mono-article inline-flex h-11 w-11 items-center justify-center border border-fg bg-page-elevated text-fg transition-transform duration-150 ease-out active:scale-[0.97] md:hidden"
+          class="mobile-nav-toggle inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border-strong text-fg transition-transform duration-150 ease-out active:scale-[0.97] md:hidden"
           aria-expanded="false"
           aria-controls="mobile-nav-panel"
           aria-label="Open menu"
@@ -105,16 +76,9 @@ const linkClass = (key: typeof active | undefined) =>
   </div>
 </header>
 
-<div
-  id="mobile-nav-panel"
-  class="mobile-nav-panel font-ui"
-  hidden
-  inert
-  aria-hidden="true"
->
+<div id="mobile-nav-panel" class="mobile-nav-panel font-ui" hidden inert aria-hidden="true">
   <nav class="mobile-nav-sheet" aria-label="Mobile">
     <div class="mobile-nav-sheet-inner">
-      <p class="mobile-nav-eyebrow">Index // Navigate</p>
       <div class="mobile-nav-links">
         {
           nav.map((item, i) => (
@@ -123,25 +87,15 @@ const linkClass = (key: typeof active | undefined) =>
               class:list={["mobile-nav-link", item.key && active === item.key ? "is-active" : ""]}
               style={`--i: ${i}`}
             >
-              <span>{item.label}</span>
-              <span class="font-mono-article text-xs text-accent">{item.idx}</span>
+              {item.label}
             </a>
           ))
         }
-        <a
-          href={GITHUB_REPO}
-          class="mobile-nav-link"
-          style={`--i: ${nav.length}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>GitHub</span>
-          <span class="font-mono-article text-xs text-fg-muted">↗</span>
+        <a href={GITHUB_REPO} class="mobile-nav-link" style={`--i: ${nav.length}`} target="_blank" rel="noopener noreferrer">
+          GitHub
         </a>
       </div>
-      <a href="/get-started/" class="mobile-nav-cta" style={`--i: ${nav.length + 1}`}>
-        Install nca
-      </a>
+      <a href="/get-started/" class="mobile-nav-cta" style={`--i: ${nav.length + 1}`}>Install nca</a>
     </div>
   </nav>
 </div>

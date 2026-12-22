@@ -1,14 +1,15 @@
 ---
 title: "Overview"
-description: "Overview of nca, a Rust terminal AI coding agent in one binary: what it does, how to install it, and where each guide in the documentation lives."
+seoTitle: "What is nca? A terminal AI coding agent in Rust"
+description: "nca is a free, open source AI coding agent for the terminal, built as one Rust binary. See what it does, how to install it, and which guide to read."
 sidebarOrder: 0
 ---
 
-# nca — Native CLI AI
+# nca, a terminal AI coding agent
 
-A native-first, Rust-powered AI coding assistant that runs entirely in the terminal. Zero JavaScript dependencies, sub-100ms startup, and a full agent loop for code generation, file editing, command execution, and project understanding.
+nca is a free, open source AI coding agent that runs in your terminal. It is one Rust binary for macOS, Linux, and Windows. To try it, [install nca](/get-started/) and set your model provider's API key.
 
-**Current release: v0.69.0**
+**Current release: v0.70.0**
 
 ## What is nca?
 
@@ -19,7 +20,7 @@ A native-first, Rust-powered AI coding assistant that runs entirely in the termi
 - **Session management** with spawn, resume, attach, and structured logs under a unified product home
 - **Tool execution** — file operations, code search, shell commands, web research, and more
 - **Sub-agent spawning** with isolated git worktrees for parallel task delegation
-- **Multiple LLM providers** — MiniMax, Anthropic, OpenAI, OpenRouter, Alibaba DashScope, and custom endpoints
+- **Multiple LLM providers** — MiniMax, Command Code, Anthropic, OpenAI, OpenRouter, Alibaba DashScope, and custom endpoints
 - **Permission system** — from fully interactive approval to bypass mode for automation
 - **MCP integration** — connect external tool servers via Model Context Protocol
 - **Skills system** — discoverable, loadable instruction packs that extend agent behavior
@@ -60,7 +61,7 @@ Windows users: download `nca-*-pc-windows-msvc.zip` from [GitHub Releases](https
 | [Permissions](/docs/permissions) | Approval system, permission modes, and safe mode |
 | [Skills](/docs/skills) | Skill discovery, installation, and authoring |
 | [Advanced](/docs/advanced) | Sub-agents, MCP servers, hooks, orchestration, and IPC |
-| [Desktop Clients (ACP)](/docs/acp) | Run nca from T3 Code, Termul, Zed, and other ACP clients |
+| [Desktop Clients (ACP)](/docs/acp) | Run nca from T3 Code, Troupe, Zed, and other ACP clients |
 
 ## Architecture
 

@@ -1,10 +1,11 @@
 ---
 title: "Configuration"
-description: "Where nca reads its settings: TOML config files, product-home paths, smart compaction, and the environment variables that change how each session runs."
+seoTitle: "nca config.toml: settings, paths, and variables"
+description: "Where nca reads settings: config.toml files, workspace overrides, data paths, context compaction, and the environment variables that change a run."
 sidebarOrder: 4
 ---
 
-# Configuration
+# Configure nca
 
 nca uses a layered TOML configuration system with environment variable overrides.
 

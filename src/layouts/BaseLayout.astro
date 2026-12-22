@@ -22,7 +22,7 @@ interface Props {
   jsonLdExtra?: Record<string, unknown>[];
 }
 
-const title = Astro.props.title ?? "nca — Native CLI AI";
+const title = Astro.props.title ?? "nca, a terminal AI coding agent";
 const description = Astro.props.description ?? SITE_DESCRIPTION;
 const ogType = Astro.props.ogType ?? "website";
 const ogImageUrl = Astro.props.ogImage ?? absoluteOgImageUrl();
@@ -75,7 +75,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: "nca",
       url: homeUrl,
-      logo: `${SITE_URL}/images/nca-robot.png`,
+      logo: `${SITE_URL}/images/nca-logo.png`,
       sameAs: [GITHUB_REPO],
     },
     {
@@ -102,7 +102,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="author" content="Aris Setia" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="en" href={canonicalURL} />
@@ -110,7 +110,7 @@ const jsonLd = {
     <link rel="describedby" href="/llms.txt" />
     {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
-    <link rel="icon" href="/favicon.svg?v=robot" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=eye" type="image/svg+xml" />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -121,13 +121,13 @@ const jsonLd = {
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
     <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
-    <meta property="og:image:alt" content="nca — Native CLI AI" />
+    <meta property="og:image:alt" content="nca, a terminal AI coding agent" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content="nca — Native CLI AI" />
+    <meta name="twitter:image:alt" content="nca, a terminal AI coding agent" />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <!-- Cloudflare Web Analytics: cookieless, no consent banner needed. -->
@@ -142,7 +142,7 @@ const jsonLd = {
       gtag("config", "G-83PM1L8JMX");
     </script>
   </head>
-  <body class="font-body selection:bg-accent selection:text-white text-fg flex min-h-screen flex-col">
+  <body class="font-body text-fg flex min-h-screen flex-col">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <slot />
   </body>

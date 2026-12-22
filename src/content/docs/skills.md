@@ -1,10 +1,11 @@
 ---
 title: "Skills"
-description: "Find, install, and write nca skills as SKILL.md files, from AGENTS.md, a workspace folder, your user skill folder, and the built-in skills shipped with nca."
+seoTitle: "nca skills: install and write SKILL.md files"
+description: "Find, install, and write nca skills as SKILL.md files. nca loads them from AGENTS.md, your workspace, your user folder, and its built-in set."
 sidebarOrder: 9
 ---
 
-# Skills
+# Add skills to nca
 
 Skills are discoverable instruction packs that extend nca's agent behavior. Each skill is a `SKILL.md` file that teaches the agent how to handle specific tasks, frameworks, or workflows.
 

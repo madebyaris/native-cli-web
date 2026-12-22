@@ -1,0 +1,252 @@
+---
+/** Live 3D office for the hero. The scene itself is in src/scripts/agent-room.ts. */
+const agents = [
+  { id: "build", label: "@build" },
+  { id: "plan", label: "@plan" },
+  { id: "review", label: "@review" },
+  { id: "fix", label: "@fix" },
+  { id: "test", label: "@test" },
+  { id: "courier", label: "Courier" },
+];
+---
+
+<div class="agent-room" data-agent-room>
+  <p class="sr-only">
+    A 3D office. Small black robots with one orange eye type at their desks while couriers run documents along the hallway. One chair is empty.
+  </p>
+  <div class="room-view" data-room-view>
+  <canvas data-room-canvas aria-hidden="true"></canvas>
+  <img data-room-fallback hidden alt="Robot agents working at their desks while one carries documents down the hallway" width="1440" height="836" />
+
+  <div class="room-bubble" data-room-bubble data-open="false" aria-live="polite">
+    <strong data-name></strong>
+    <span data-line></span>
+  </div>
+  </div>
+
+  <div class="room-controls" data-room-controls hidden>
+    <p>Click a robot, or call one</p>
+    <div role="group" aria-label="Call an agent">
+      {agents.map((agent) => (
+        <button type="button" data-room-agent={agent.id}>{agent.label}</button>
+      ))}
+      <button type="button" data-room-pause aria-pressed="false">Pause</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-agent-room]");
+  const canvas = root?.querySelector<HTMLCanvasElement>("[data-room-canvas]");
+  const bubble = root?.querySelector<HTMLElement>("[data-room-bubble]");
+  const controls = root?.querySelector<HTMLElement>("[data-room-controls]");
+  const view = root?.querySelector<HTMLElement>("[data-room-view]");
+
+  async function start() {
+    if (!root || !view || !canvas || !bubble || !controls) return;
+    try {
+      // Three.js is fetched only here, after the headline and install box are on screen.
+      const { createAgentRoom } = await import("../scripts/agent-room.ts");
+      const room = createAgentRoom({ stage: view, canvas, bubble });
+      controls.hidden = false;
+      root.dataset.ready = "true";
+
+      root.querySelectorAll<HTMLButtonElement>("[data-room-agent]").forEach((button) => {
+        button.addEventListener("click", () => room.call(button.dataset.roomAgent!));
+      });
+
+      const pause = root.querySelector<HTMLButtonElement>("[data-room-pause]")!;
+      // With reduced motion nothing moves, so there is nothing to pause.
+      pause.hidden = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      pause.addEventListener("click", () => {
+        const paused = pause.getAttribute("aria-pressed") !== "true";
+        pause.setAttribute("aria-pressed", String(paused));
+        pause.textContent = paused ? "Play" : "Pause";
+        room.setPaused(paused);
+      });
+    } catch (error) {
+      // No WebGL, or the chunk did not load: show the still picture instead.
+      console.warn("3D room unavailable", error);
+      canvas.hidden = true;
+      const image = root.querySelector<HTMLImageElement>("[data-room-fallback]")!;
+      image.src = "/images/nca-room.webp";
+      image.hidden = false;
+    }
+  }
+
+  if ("requestIdleCallback" in window) window.requestIdleCallback(() => void start(), { timeout: 600 });
+  else setTimeout(start, 200);
+</script>
+
+<style is:global>
+  .agent-room {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    background: #f6f5f1;
+  }
+
+  .room-view {
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .agent-room canvas,
+  .room-view > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    touch-action: pan-y;
+  }
+
+  .room-view > img {
+    object-position: 74% center;
+  }
+
+  .agent-room canvas {
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+  }
+
+  .agent-room[data-ready="true"] canvas {
+    opacity: 1;
+  }
+
+  .agent-room [hidden] {
+    display: none;
+  }
+
+  .room-bubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: max-content;
+    max-width: 15rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+
+  .room-bubble[data-open="true"] {
+    opacity: 1;
+  }
+
+  .room-bubble strong {
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  /* Phone and tablet: a bar under the room, so no desk is covered. */
+  .room-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-page);
+  }
+
+  .room-controls p {
+    color: var(--color-fg-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .room-controls > div {
+    display: flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .room-controls button {
+    min-height: 2.5rem;
+    padding: 0 0.7rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition:
+      background-color 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  .room-controls button:hover {
+    background: var(--color-surface-300);
+  }
+
+  .room-controls button:active {
+    transform: scale(0.97);
+  }
+
+  .room-controls [data-room-pause] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  @media (pointer: coarse) {
+    .room-controls button {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    /* The headline sits on the left, so fade the room out behind it. */
+    .room-view::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #fff 0 27%, rgb(255 255 255 / 0.88) 38%, rgb(255 255 255 / 0) 52%);
+      pointer-events: none;
+    }
+
+    .room-bubble {
+      z-index: 1;
+    }
+
+    .room-controls {
+      position: absolute;
+      z-index: 1;
+      right: max(1rem, calc((100% - 72rem) / 2 + 1rem));
+      bottom: 1rem;
+      align-items: flex-end;
+      padding: 0;
+      border: 0;
+      background: none;
+      pointer-events: none;
+    }
+
+    .room-controls p {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.9);
+    }
+
+    .room-controls > div {
+      padding: 0.3rem;
+      border-radius: 16px;
+      background: rgb(255 255 255 / 0.94);
+      box-shadow:
+        0 0 0 1px rgb(18 18 18 / 0.08),
+        0 10px 30px -18px rgb(18 18 18 / 0.45);
+      pointer-events: auto;
+    }
+  }
+</style>

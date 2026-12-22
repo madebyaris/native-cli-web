@@ -22,17 +22,18 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: "claude-code",
     name: "Claude Code",
-    title: "nca vs Claude Code: terminal coding agents compared",
+    title:
+      "nca vs Claude Code: an open source alternative",
     description:
-      "nca compared with Claude Code on license, install, account, models, where each runs, and memory use. Facts checked 31 October 2026, with sources.",
+      "Compare nca and Claude Code on license, price, account, models, editors, and memory use. See where each one is stronger. Facts checked 31 October 2026.",
     summary:
-      "Claude Code is Anthropic's coding agent. It needs a paid Claude plan or a Console account. nca costs nothing to use under the MIT license, and you pay your own model provider.",
+      "nca is a free, open source alternative to Claude Code. Claude Code needs a paid Claude plan or a Console account. With nca, you pay your own model provider.",
     rows: [
       { label: "License", nca: "MIT, open source", other: "Closed source. Anthropic said in June 2025 it had no plans to open source it right now." },
       { label: "Install", nca: "One command on macOS and Linux. Zip on Windows.", other: "Install script, Homebrew, WinGet, or apt, dnf, and apk packages." },
       { label: "Account", nca: "No account. You bring a provider API key.", other: "A paid Claude plan or a Console account. The free plan does not include it." },
-      { label: "Models", nca: "MiniMax by default. Also OpenAI, Anthropic, OpenRouter, Alibaba DashScope, and custom endpoints.", other: "Anthropic models. Also Amazon Bedrock, Google Cloud, and Microsoft Foundry." },
-      { label: "Where it runs", nca: "Terminal, line REPL, and ACP for T3 Code, Termul, and Zed.", other: "Terminal, VS Code, JetBrains, desktop app, and web." },
+      { label: "Models", nca: "MiniMax by default. Also Command Code, OpenAI, Anthropic, OpenRouter, Alibaba DashScope, and custom endpoints.", other: "Anthropic models. Also Amazon Bedrock, Google Cloud, and Microsoft Foundry." },
+      { label: "Where it runs", nca: "Terminal, line REPL, and ACP for T3 Code, Troupe, and Zed.", other: "Terminal, VS Code, JetBrains, desktop app, and web." },
       { label: "RAM in one sample", nca: "6.4 MB", other: "162 MB, same sample method, on one Mac before nca 0.5.0." },
     ],
     ncaBehind: [
@@ -62,17 +63,18 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: "codex",
     name: "Codex CLI",
-    title: "nca vs Codex CLI: terminal coding agents compared",
+    title:
+      "nca vs Codex CLI: choose your model provider",
     description:
-      "nca compared with Codex CLI on license, install, ChatGPT plan or API key, models, worktrees, and where each runs. Facts checked 31 October 2026.",
+      "Compare nca and Codex CLI on license, sign-in, models, worktrees, and where each one runs. See where Codex is stronger. Facts checked 31 October 2026.",
     summary:
-      "Codex CLI is OpenAI's open source terminal agent. You sign in with a ChatGPT plan or an OpenAI API key. nca is MIT licensed, needs no account, and uses the model provider you choose.",
+      "nca and Codex CLI are both open source terminal agents. Codex signs in with a ChatGPT plan or an OpenAI key. nca needs no account and uses the provider you choose.",
     rows: [
       { label: "License", nca: "MIT, open source", other: "Apache-2.0, open source on GitHub." },
       { label: "Install", nca: "One command on macOS and Linux. Zip on Windows.", other: "Install script, npm, Homebrew, or a release binary." },
       { label: "Account", nca: "No account. You bring a provider API key.", other: "Sign in with a ChatGPT plan, including Free and Go, or with an OpenAI API key." },
-      { label: "Models", nca: "MiniMax by default. Also OpenAI, Anthropic, OpenRouter, Alibaba DashScope, and custom endpoints.", other: "Built around OpenAI models." },
-      { label: "Where it runs", nca: "Terminal, line REPL, and ACP for T3 Code, Termul, and Zed.", other: "Terminal, IDE extension, ChatGPT desktop app, and Codex web." },
+      { label: "Models", nca: "MiniMax by default. Also Command Code, OpenAI, Anthropic, OpenRouter, Alibaba DashScope, and custom endpoints.", other: "Built around OpenAI models." },
+      { label: "Where it runs", nca: "Terminal, line REPL, and ACP for T3 Code, Troupe, and Zed.", other: "Terminal, IDE extension, ChatGPT desktop app, and Codex web." },
       { label: "Worktrees and agents", nca: "Child agents with lineage and optional git worktrees.", other: "Worktrees and multi-agent tools in the CLI." },
       { label: "RAM in one sample", nca: "6.4 MB", other: "Not measured. Codex CLI was not installed on the test machine." },
     ],
@@ -101,17 +103,18 @@ export const COMPARISONS: Comparison[] = [
   {
     slug: "opencode",
     name: "OpenCode",
-    title: "nca vs OpenCode: terminal coding agents compared",
+    title:
+      "nca vs OpenCode: two MIT terminal agents compared",
     description:
-      "nca compared with OpenCode on MIT license, install, providers, agents, where each runs, and memory use. Facts checked 31 October 2026, with sources.",
+      "Compare nca and OpenCode, two MIT licensed coding agents, on providers, free models, editors, and install. See which one fits. Facts checked 31 October 2026.",
     summary:
-      "OpenCode is an open source terminal agent under the MIT license. It supports 75+ providers and includes free models. nca is also MIT, with fewer built-in providers and a single binary.",
+      "nca and OpenCode are both open source terminal agents under the MIT license. OpenCode offers 75+ providers and free models. nca has fewer providers and ships as one binary.",
     rows: [
       { label: "License", nca: "MIT, open source", other: "MIT, open source." },
       { label: "Install", nca: "One command on macOS and Linux. Zip on Windows.", other: "Install script, npm, Homebrew, and Arch Linux packages." },
       { label: "Account", nca: "No account. You bring a provider API key.", other: "No account to start. Free models are included. Other providers need their own key or plan." },
-      { label: "Models", nca: "MiniMax by default. Also OpenAI, Anthropic, OpenRouter, Alibaba DashScope, and custom endpoints.", other: "75+ providers through Models.dev, including local models. Sign-in with ChatGPT Plus or Pro and GitHub Copilot." },
-      { label: "Where it runs", nca: "Terminal, line REPL, and ACP for T3 Code, Termul, and Zed.", other: "Terminal, desktop app, and IDE extension." },
+      { label: "Models", nca: "MiniMax by default. Also Command Code, OpenAI, Anthropic, OpenRouter, Alibaba DashScope, and custom endpoints.", other: "75+ providers through Models.dev, including local models. Sign-in with ChatGPT Plus or Pro and GitHub Copilot." },
+      { label: "Where it runs", nca: "Terminal, line REPL, and ACP for T3 Code, Troupe, and Zed.", other: "Terminal, desktop app, and IDE extension." },
       { label: "Agents", nca: "Build agent and child agents with optional git worktrees.", other: "Build agent, a read-only plan agent, and a general subagent." },
       { label: "RAM in one sample", nca: "6.4 MB", other: "Not measured." },
     ],

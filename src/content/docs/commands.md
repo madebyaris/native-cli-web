@@ -1,10 +1,11 @@
 ---
 title: "Commands"
-description: "Complete nca command and flag reference for acp, run, spawn, sessions, attach, logs, skills, models, and doctor, after the binary is installed."
+seoTitle: "nca commands: run, spawn, attach, logs, and flags"
+description: "Every nca command and flag: run a one-shot task, spawn a background session, then check status, read logs, or attach. Includes models and doctor."
 sidebarOrder: 2
 ---
 
-# Commands
+# nca commands and flags
 
 Complete reference for all `nca` CLI commands, subcommands, and flags.
 
@@ -78,7 +79,7 @@ nca --permission-mode bypass-permissions
 ### `nca acp`
 
 Serve the Agent Client Protocol (ACP v1) on stdin/stdout so desktop clients
-(T3 Code, Termul, Zed, ...) can drive nca as a local agent. stdout carries only
+(T3 Code, Troupe, Zed, ...) can drive nca as a local agent. stdout carries only
 JSON-RPC; logs go to stderr. It never prompts for input, so an API key must
 already be configured.
 

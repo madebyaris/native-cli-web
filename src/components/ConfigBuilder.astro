@@ -72,19 +72,19 @@ const presets = [
 
 <section
   id="config-builder"
-  class="mt-14 scroll-mt-24 border border-fg bg-page-elevated"
+  class="mt-14 scroll-mt-24 border border-border-strong bg-page-elevated"
   aria-labelledby="config-builder-heading"
   data-config-builder
   data-presets={JSON.stringify(presets)}
 >
-  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-fg bg-surface-300 px-5 py-3">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-strong bg-surface-300 px-5 py-3">
     <div>
-      <p class="font-mono-article text-[10px] uppercase tracking-[0.14em] text-accent">Interactive Tool</p>
+      <p class="text-xs text-accent">Interactive Tool</p>
       <h2 id="config-builder-heading" class="font-display m-0 mt-0.5 text-lg font-semibold tracking-[-0.02em] text-fg">
         Generate <code class="font-mono-article text-[0.88em]">config.toml</code>
       </h2>
     </div>
-    <p class="font-mono-article text-[10px] uppercase tracking-[0.08em] text-fg-muted">
+    <p class="text-xs text-fg-muted">
       ~/.local/share/ncacli/config.toml
     </p>
   </div>
@@ -99,7 +99,7 @@ const presets = [
           aria-selected={i === 0 ? "true" : "false"}
           data-cb-provider={p.id}
           class:list={[
-            "font-mono-article min-h-11 border-r border-border px-3.5 py-2 text-[10.5px] font-medium uppercase tracking-[0.08em] transition-[color,background-color] duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent md:min-h-10",
+            "min-h-11 border-r border-border px-3.5 py-2 text-[13px] font-bold transition-[color,background-color] duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent md:min-h-10",
             i === 0
               ? "bg-terminal-bg text-terminal-fg"
               : "text-fg-muted hover:bg-surface-300 hover:text-fg",
@@ -114,7 +114,7 @@ const presets = [
   {/* Controls */}
   <div class="grid gap-4 border-b border-border p-5 sm:grid-cols-2">
     <label class="block">
-      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">Model</span>
+      <span class="text-xs text-fg-muted">Model</span>
       <input
         type="text"
         data-cb-model
@@ -127,7 +127,7 @@ const presets = [
     </label>
 
     <label class="block">
-      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">API key env var</span>
+      <span class="text-xs text-fg-muted">API key env var</span>
       <input
         type="text"
         data-cb-env
@@ -141,7 +141,7 @@ const presets = [
     </label>
 
     <label class="block sm:col-span-2">
-      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">Base URL</span>
+      <span class="text-xs text-fg-muted">Base URL</span>
       <input
         type="url"
         data-cb-url
@@ -154,7 +154,7 @@ const presets = [
     </label>
 
     <label class="block" data-cb-compat-wrap hidden>
-      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">Compatibility</span>
+      <span class="text-xs text-fg-muted">Compatibility</span>
       <select
         data-cb-compat
         class="font-mono-article mt-1.5 w-full border border-border-strong bg-page px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none"
@@ -165,7 +165,7 @@ const presets = [
     </label>
 
     <label class="block">
-      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">Temperature</span>
+      <span class="text-xs text-fg-muted">Temperature</span>
       <input
         type="number"
         step="0.1"
@@ -178,7 +178,7 @@ const presets = [
     </label>
 
     <label class="block">
-      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-fg-muted">
+      <span class="text-xs text-fg-muted">
         Auto-summarize at <span data-cb-threshold-val class="text-accent">75</span>%
       </span>
       <input
@@ -188,7 +188,7 @@ const presets = [
         step="5"
         value="75"
         data-cb-threshold
-        class="mt-3 w-full accent-[#c8430e]"
+        class="mt-3 w-full accent-accent"
       />
     </label>
 
@@ -196,7 +196,7 @@ const presets = [
       <input
         type="checkbox"
         data-cb-thinking
-        class="h-4 w-4 accent-[#c8430e]"
+        class="h-4 w-4 accent-accent"
       />
       <span class="font-mono-article text-[11px] text-fg">
         Enable extended thinking (<code class="bg-surface-300 px-1">thinking_budget = 5120</code>)
@@ -206,22 +206,22 @@ const presets = [
 
   {/* Generated output */}
   <div class="bg-terminal-bg text-terminal-fg">
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#090a09] px-4 py-2">
-      <span class="font-mono-article text-[10px] uppercase tracking-[0.12em] text-terminal-muted">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0b0b0b] px-4 py-2">
+      <span class="text-xs text-terminal-muted">
         config.toml preview
       </span>
       <div class="flex items-center gap-2">
         <button
           type="button"
           data-cb-copy-env
-          class="font-mono-article min-h-11 border border-white/20 bg-terminal-surface px-3 py-1.5 text-[10.5px] uppercase tracking-[0.08em] text-terminal-fg transition-[color,border-color,transform] duration-150 ease-out hover:border-terminal-accent hover:text-terminal-accent active:scale-[0.97] md:min-h-8 md:px-2.5 md:py-1 md:text-[10px]"
+          class="min-h-11 border border-white/20 bg-terminal-surface px-3 py-1.5 text-[13px] text-terminal-fg transition-[color,border-color,transform] duration-150 ease-out hover:border-terminal-accent hover:text-terminal-accent active:scale-[0.97] md:min-h-8 md:px-2.5 md:py-1 md:text-xs"
         >
           Copy export
         </button>
         <button
           type="button"
           data-cb-copy-toml
-          class="font-mono-article min-h-11 border border-terminal-accent bg-terminal-accent px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0e100e] transition-[background-color,transform] duration-150 ease-out hover:bg-[#ff8a55] active:scale-[0.97] md:min-h-8 md:px-2.5 md:py-1 md:text-[10px]"
+          class="min-h-11 border border-terminal-accent bg-terminal-accent px-3 py-1.5 text-[13px] font-semibold text-[#0e100e] transition-[background-color,transform] duration-150 ease-out hover:bg-[#ff8a55] active:scale-[0.97] md:min-h-8 md:px-2.5 md:py-1 md:text-xs"
         >
           Copy TOML
         </button>

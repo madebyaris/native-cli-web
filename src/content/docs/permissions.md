@@ -1,10 +1,11 @@
 ---
 title: "Permissions"
-description: "When nca runs a command without asking, and when it still stops for a delete, sudo, git push, a global install, screen capture, or an MCP tool."
+seoTitle: "nca permissions: what runs without asking"
+description: "nca runs ordinary commands without asking. It stops and waits for you before a delete, sudo, git push, global install, screen capture, or MCP tool."
 sidebarOrder: 8
 ---
 
-# Permissions
+# When nca asks for permission
 
 nca uses a tiered permission system to control which actions the agent can take. This ensures safety while allowing flexibility for different workflows.
 

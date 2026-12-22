@@ -1,10 +1,11 @@
 ---
 title: "Sessions"
-description: "Spawn, resume, attach, and inspect an nca session. Each one keeps a JSON snapshot and a JSONL log under the product home. You can leave it running."
+seoTitle: "nca sessions: spawn, attach, and resume a job"
+description: "Run a coding job in the background with nca spawn. Check its status, read its logs, attach to it, or resume it later. Every session is saved to disk."
 sidebarOrder: 7
 ---
 
-# Sessions
+# Background sessions in nca
 
 nca persists every conversation as a session. Sessions can be resumed, inspected, attached to, and managed through the CLI.
 

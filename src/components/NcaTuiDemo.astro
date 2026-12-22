@@ -8,12 +8,13 @@
 <div class="relative">
   <div
     id="nca-tui-demo"
-    class="nca-tui-demo bp-frame bp-plate-shadow relative overflow-hidden border border-fg bg-terminal-bg text-left"
+    class="nca-tui-demo on-ink frame relative bg-terminal-bg text-left"
+
     role="region"
     aria-label="Interactive nca TUI demo"
   >
     {/* Window chrome */}
-    <div class="flex items-center justify-between border-b border-white/10 bg-[#090a09] px-3 py-1.5 font-mono-article text-[10px] text-terminal-muted">
+    <div class="flex items-center justify-between border-b border-white/10 bg-[#0b0b0b] px-3 py-1.5 font-mono-article text-[10px] text-terminal-muted">
       <div class="flex items-center gap-2">
         <span class="inline-block h-2 w-2 bg-terminal-accent" aria-hidden="true"></span>
         <span class="uppercase tracking-[0.12em] text-terminal-fg">nca tui</span>
@@ -43,7 +44,7 @@
           </button>
         </div>
         <div
-          class="demo-transcript max-h-[250px] flex-1 space-y-2 overflow-y-auto overscroll-contain px-3.5 py-3 font-mono-article text-[11px] leading-[1.6] md:max-h-[275px] md:text-[12px]"
+          class="demo-transcript max-h-[300px] flex-1 space-y-2 overflow-y-auto overscroll-contain px-3.5 py-3 font-mono-article text-[11px] leading-[1.6] md:max-h-[340px] md:text-[12px]"
         >
           <div class="text-terminal-fg">
             <span class="bg-[#234e70] px-1 text-[10px] font-semibold uppercase text-white">you</span>
@@ -80,7 +81,7 @@
       </div>
 
       {/* Context sidebar */}
-      <aside class="flex flex-col border-t border-white/10 bg-[#0b0d0b] md:border-t-0 md:border-l">
+      <aside class="flex flex-col border-t border-white/10 bg-[#161616] md:border-t-0 md:border-l">
         <div class="border-b border-white/[0.08] px-3 py-1.5 font-mono-article text-[10px] font-medium uppercase tracking-[0.12em] text-terminal-muted">
           Context
         </div>
@@ -137,14 +138,14 @@
     </div>
 
     {/* Status strip */}
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-white/[0.08] bg-[#090a09] px-3 py-1.5 font-mono-article text-[10.5px]">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-white/[0.08] bg-[#0b0b0b] px-3 py-1.5 font-mono-article text-[10.5px]">
       <img
         data-demo-robot
-        src="/images/nca-robot.png"
-        alt="nca robot"
+        src="/favicon.svg"
+        alt="nca logo"
         width="64"
         height="64"
-        class="h-5 w-5 [image-rendering:pixelated]"
+        class="h-5 w-5 rounded-[5px] ring-1 ring-white/20"
       />
       <span class="inline-flex items-center gap-1.5">
         <span class="h-1.5 w-1.5 rounded-full bg-terminal-success" data-demo-status-dot aria-hidden="true"></span>
@@ -166,7 +167,7 @@
 
     {/* Composer */}
     <div class="bg-terminal-bg px-3 py-2">
-      <div class="flex items-center gap-2 border border-white/20 bg-[#090a09] px-2.5 py-1.5 focus-within:border-terminal-accent">
+      <div class="flex items-center gap-2 border border-white/20 bg-[#0b0b0b] px-2.5 py-1.5 focus-within:border-terminal-accent">
         <span class="shrink-0 font-mono-article text-terminal-accent" aria-hidden="true">❯</span>
         <input
           type="text"
@@ -228,9 +229,9 @@
     </div>
   </div>
 
-  <p class="font-mono-article mt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.06em] text-fg-muted">
-    <span>Fig. 01 — Interactive preview</span>
-    <span>@build: agent · <span data-demo-mod-hint>Ctrl+P</span>: palette · Enter: send</span>
+  <p class="mt-3 flex flex-wrap justify-between gap-2 text-xs text-fg-muted">
+    <span>Browser preview, not the real binary.</span>
+    <span>Enter sends. <span data-demo-mod-hint>Ctrl+P</span> opens commands. Click @build to switch agents.</span>
   </p>
 </div>
 
@@ -308,9 +309,7 @@
           : "idle · ready for input";
       }
       const robot = root?.querySelector("[data-demo-robot]");
-      if (robot instanceof HTMLImageElement) {
-        robot.src = next ? "/images/nca-robot-blink.png" : "/images/nca-robot.png";
-      }
+      robot?.classList.toggle("motion-safe:animate-pulse", next);
     }
 
     function openPalette(trigger?: HTMLElement | null) {

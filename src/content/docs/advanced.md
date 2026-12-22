@@ -1,10 +1,11 @@
 ---
 title: "Advanced"
-description: "Run nca headless: sub-agents, git worktrees, MCP servers, hooks, JSON and NDJSON output, and the Unix socket protocol for scripts and CI jobs."
+seoTitle: "nca headless: subagents, worktrees, and NDJSON"
+description: "Script nca for CI and orchestration with JSON and NDJSON output, subagents in git worktrees, MCP servers, hooks, and the Unix socket protocol."
 sidebarOrder: 10
 ---
 
-# Advanced
+# Run nca headless
 
 Sub-agents, MCP integration, lifecycle hooks, orchestration, memory, and IPC.
 

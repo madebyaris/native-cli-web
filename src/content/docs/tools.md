@@ -1,10 +1,11 @@
 ---
 title: "Tools"
-description: "What nca can call during each coding task: file reads and edits, structured search, the shell, the web, questions, subagents, and MCP servers."
+seoTitle: "nca tools: files, search, shell, web, and MCP"
+description: "The tools nca can call as it works: read and edit files, search code, run shell commands, browse the web, ask you, start subagents, and use MCP."
 sidebarOrder: 6
 ---
 
-# Tools
+# Tools nca can use
 
 nca's agent has access to a set of built-in tools for interacting with your codebase, running commands, and searching the web. Tools are the actions the agent can take on your behalf.
 

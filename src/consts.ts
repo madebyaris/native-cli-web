@@ -1,5 +1,5 @@
 /** Marketing + docs — keep in sync with native-cli-ai releases */
-export const NCA_VERSION = "0.69.0";
+export const NCA_VERSION = "0.70.0";
 
 export const GITHUB_REPO = "https://github.com/madebyaris/native-cli-ai";
 
@@ -14,7 +14,7 @@ export const SITE_URL = "https://nca-cli.com";
 
 /** Default meta / JSON-LD WebSite description (page props may override meta only) */
 export const SITE_DESCRIPTION =
-  "A terminal AI coding agent in 6 MB of RAM. Spawn a job, then come back with status, logs, or attach. One free Rust binary for macOS, Linux, and Windows.";
+  "nca is a free terminal AI coding agent in one Rust binary. Start a job in the background, then check its status, read logs, or attach. About 6 MB of RAM.";
 
 /** Default Open Graph / Twitter image (absolute URL). File: public/og.jpg */
 export const OG_IMAGE_PATH = "/og.jpg";

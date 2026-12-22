@@ -19,37 +19,26 @@ const breadcrumbs = {
 ---
 
 <DocsLayout
-  title="Documentation hub | nca terminal AI coding agent"
-  description="Guides for installing nca and for commands, sessions, tools, providers, desktop clients, permissions, and the interactive full-screen terminal."
+  title="nca docs: install, commands, sessions, providers"
+  description="Read how to install nca, run it in your terminal or in the background, connect a model provider, set permissions, and use it inside desktop apps."
   entries={entries}
   jsonLdExtra={[breadcrumbs]}
 >
   <div class="prose-docs">
     <div class="flex items-center gap-4">
-      <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center border border-fg bg-terminal-bg p-1">
-        <img
-          src="/images/nca-robot.png"
-          alt="nca robot"
-          width="512"
-          height="512"
-          class="h-full w-full [image-rendering:pixelated]"
-          decoding="async"
-        />
-      </span>
+      <img src="/favicon.svg" alt="nca logo" width="64" height="64" class="m-0 h-12 w-12 shrink-0" />
       <h1 class="font-display m-0 text-4xl font-semibold tracking-[-0.04em] text-fg text-balance md:text-[2.5rem]">
-        Documentation
+        nca documentation
       </h1>
     </div>
     <p class="mt-4 text-fg-muted">
-      Guides mirrored from the{" "}
-      <a
-        href="https://github.com/madebyaris/native-cli-ai/tree/main/docs/documentation"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        native-cli-ai repository
-      </a>
-      . Every guide also ships a clean Markdown file for coding agents at <code class="font-mono-article">/docs/&lt;slug&gt;.md</code>.
+      These guides show how to install nca, run it, and connect a model provider. If you are new, start with{" "}
+      <a href="/docs/getting-started/">Getting Started</a>.
+    </p>
+    <p class="text-sm text-fg-muted">
+      Coding agents can read each guide as Markdown at <code class="font-mono">/docs/&lt;slug&gt;.md</code>. The guides are
+      mirrored from the{" "}
+      <a href="https://github.com/madebyaris/native-cli-ai/tree/main/docs/documentation" target="_blank" rel="noopener noreferrer">native-cli-ai repository</a>.
     </p>
 
     {
@@ -60,10 +49,10 @@ const breadcrumbs = {
         });
         return (
           <section class="mt-10">
-            <h2 class="font-mono-article m-0 border-b border-border pb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-fg-muted">
+            <h2 class="m-0 border-b border-border pb-2 text-[13px] font-bold text-fg-muted">
               {group.label}
             </h2>
-            <ul class="mt-3 list-none divide-y divide-border border border-fg bg-page-elevated p-0">
+            <ul class="mt-3 list-none divide-y divide-border border border-border-strong bg-page-elevated p-0">
               {items.map((entry) => (
                 <li class="transition-colors hover:bg-surface-300">
                   <a
@@ -85,10 +74,10 @@ const breadcrumbs = {
 
     <h2 class="font-display mt-12 text-2xl font-semibold tracking-tight text-fg">Suggested path</h2>
     <p class="mt-3 text-fg-muted">
-      New users should install from <a href="/get-started/">Get started</a>, then read
-      <a href="/docs/getting-started/">Getting Started</a>, <a href="/docs/interactive-mode/">Interactive Mode</a>, and
-      <a href="/docs/providers/">Providers</a>. Desktop clients start with
-      <a href="/docs/acp/">Desktop Clients</a>. Headless jobs live in
+      New users should install from <a href="/get-started/">Get started</a>, then read{" "}
+      <a href="/docs/getting-started/">Getting Started</a>, <a href="/docs/interactive-mode/">Interactive Mode</a>, and{" "}
+      <a href="/docs/providers/">Providers</a>. Desktop clients start with{" "}
+      <a href="/docs/acp/">Desktop Clients</a>. Headless jobs live in{" "}
       <a href="/docs/advanced/">Advanced</a>.
     </p>
 
@@ -97,9 +86,9 @@ const breadcrumbs = {
         <p class="mt-8">
           <a
             href={`/docs/${overview.id}/`}
-            class="font-mono-article inline-flex border border-accent bg-accent px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-white no-underline hover:bg-accent-hover"
+            class="inline-flex border border-accent bg-accent px-4 py-2 text-[13px] font-semibold text-white no-underline hover:bg-accent-hover"
           >
-            Read the overview →
+            Read the overview
           </a>
         </p>
       )
