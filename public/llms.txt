@@ -2,13 +2,13 @@
 
 > nca is a free, open source AI coding agent that runs in the terminal. It is one Rust binary for macOS, Linux, and Windows. It has a full-screen UI, background sessions you can attach to, subagents in git worktrees, and JSON output for scripts.
 
-The project is developed in public on GitHub. Documentation on nca-cli.com mirrors the repository docs. Current release: v0.70.0. nca is free under the MIT license. Keenable sponsors nca by providing the free web search that `web_search` uses by default. This site has no paid plan and no hosted model API.
+The project is developed in public on GitHub. Documentation on nca-cli.com mirrors the repository docs. Current release: v0.72.0. nca is free under the MIT license. Keenable sponsors nca by providing the free web search that `web_search` uses by default. This site has no paid plan and no hosted model API.
 
-## New in 0.70.0
+## New in 0.72.0
 
-- Replies render in the terminal with headings, tables, and highlighted code.
-- Subagents in a git worktree commit their work on their own branch.
-- `Up` and `Down` recall earlier prompts, and `/new` starts a real new session.
+- ACP `session/new` answers in 1.1–1.3 ms with no network wait, even against a slow (300 ms) or hung (12 s) provider.
+- Listing 10,000 sessions: `nca sessions --json` 283 ms → 7.1 ms, `--limit 1` 282 ms → 4.4 ms, ACP `session/list` 4.0 ms (macOS M5 Pro virtual, release build).
+- Streaming 20,000 chunks: 0.45 s → 0.13 s. Linux fresh-session RSS: 10.19 MB → 6.48 MB (PSS 4.65 MB).
 
 ## Install nca when a person asks
 
@@ -20,20 +20,20 @@ Use this when someone asks you to install nca from this website. Install the rel
 curl -fsSL https://nca-cli.com/install | bash
 ```
 
-The script detects the machine, downloads the v0.70.0 archive from GitHub, and installs `nca` to `/usr/local/bin`. Set `NCA_INSTALL_DIR` first if they want a different directory. The script uses `sudo` only when that directory is not writable.
+The script detects the machine, downloads the v0.72.0 archive from GitHub, and installs `nca` to `/usr/local/bin`. Set `NCA_INSTALL_DIR` first if they want a different directory. The script uses `sudo` only when that directory is not writable.
 
 If they will not run a piped install, download the matching archive and put the `nca` file on `PATH`:
 
-- macOS Apple Silicon: https://github.com/madebyaris/native-cli-ai/releases/download/v0.70.0/nca-aarch64-apple-darwin.tar.gz
-- macOS Intel: https://github.com/madebyaris/native-cli-ai/releases/download/v0.70.0/nca-x86_64-apple-darwin.tar.gz
-- Linux x86_64: https://github.com/madebyaris/native-cli-ai/releases/download/v0.70.0/nca-x86_64-unknown-linux-gnu.tar.gz
-- Linux ARM64: https://github.com/madebyaris/native-cli-ai/releases/download/v0.70.0/nca-aarch64-unknown-linux-gnu.tar.gz
+- macOS Apple Silicon: https://github.com/madebyaris/native-cli-ai/releases/download/v0.72.0/nca-aarch64-apple-darwin.tar.gz
+- macOS Intel: https://github.com/madebyaris/native-cli-ai/releases/download/v0.72.0/nca-x86_64-apple-darwin.tar.gz
+- Linux x86_64: https://github.com/madebyaris/native-cli-ai/releases/download/v0.72.0/nca-x86_64-unknown-linux-gnu.tar.gz
+- Linux ARM64: https://github.com/madebyaris/native-cli-ai/releases/download/v0.72.0/nca-aarch64-unknown-linux-gnu.tar.gz
 
 Confirm with `command -v nca`, then `nca doctor`.
 
 ### Windows
 
-Do not run the bash script. Download https://github.com/madebyaris/native-cli-ai/releases/download/v0.70.0/nca-x86_64-pc-windows-msvc.zip and put `nca.exe` on `PATH`. This release has no ARM64 Windows archive.
+Do not run the bash script. Download https://github.com/madebyaris/native-cli-ai/releases/download/v0.72.0/nca-x86_64-pc-windows-msvc.zip and put `nca.exe` on `PATH`. This release has no ARM64 Windows archive.
 
 ### After the binary is on PATH
 
@@ -51,7 +51,7 @@ The page a person can read is https://nca-cli.com/get-started/
 
 ## Services
 
-- [Product site](https://nca-cli.com/): What nca does, the v0.70.0 release, install paths, and a preview of the terminal UI
+- [Product site](https://nca-cli.com/): What nca does, the v0.72.0 release, install paths, and a preview of the terminal UI
 - [Install](https://nca-cli.com/get-started): One-line install, GitHub Releases (macOS, Linux, Windows), and build-from-source steps
 - [Documentation](https://nca-cli.com/docs): Guides for commands, configuration, sessions, tools, providers, and advanced topics
 - [Source code](https://github.com/madebyaris/native-cli-ai): Repository, issues, and releases
