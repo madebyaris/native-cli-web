@@ -9,7 +9,7 @@ sidebarOrder: 0
 
 nca is a free, open source AI coding agent that runs in your terminal. It is one Rust binary for macOS, Linux, and Windows. To try it, [install nca](/get-started/) and set your model provider's API key.
 
-**Current release: v0.70.0**
+**Current release: v0.72.0**
 
 ## What is nca?
 

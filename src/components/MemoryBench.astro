@@ -2,9 +2,10 @@
 import { GITHUB_REPO } from "../consts";
 
 const rows = [
-  { name: "nca", mb: 6.4, highlight: true },
-  { name: "Grok CLI", mb: 59, highlight: false },
-  { name: "Claude Code", mb: 162, highlight: false },
+  { name: "Linux RSS · v0.72.0", mb: 6.48, highlight: true },
+  { name: "Linux RSS · before", mb: 10.19, highlight: false },
+  { name: "macOS 10k RSS · v0.72.0", mb: 11.4, highlight: true },
+  { name: "macOS 10k RSS · before", mb: 33.5, highlight: false },
 ];
 ---
 
@@ -35,8 +36,9 @@ const rows = [
   </dl>
 
   <figcaption class="mt-4 max-w-[65ch] text-sm text-fg-muted">
-    One square is 1 MB. One short reply on one Mac, measured before v0.5.0. Startup-only <code class="font-mono text-[0.9em]">nca doctor</code> peaked at
-    4.0 MB in v0.5.0.{" "}
-    <a href={`${GITHUB_REPO}#speed-and-memory`} class="link text-accent" target="_blank" rel="noopener noreferrer">Method and caveats</a>
+    One square is 1 MB, maximum RSS. Linux: x86_64 release build with link-time ordering, fresh session (PSS{" "}
+    <code class="font-mono text-[0.9em]">4.65 MB</code>, -44%). macOS: M5 Pro virtual, 6 cores, 10 GiB RAM, release
+    build, fresh CLI with 10,000 sessions stored.{" "}
+    <a href={`${GITHUB_REPO}#performance`} class="link text-accent" target="_blank" rel="noopener noreferrer">Full benchmarks and method</a>
   </figcaption>
 </figure>
